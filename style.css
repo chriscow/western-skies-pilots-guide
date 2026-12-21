@@ -63,6 +63,16 @@ h1{font-weight:850;line-height:.99;font-size:clamp(41px,4.25vw,68px);letter-spac
 .more:hover svg,.next:hover svg,.primary:hover svg{transform:translateX(3px)}
 h2{font-size:clamp(25px,1.95vw,30px);line-height:1.18;letter-spacing:-.038em;font-weight:800}
 .path,.routes{margin-top:35px}
+.welcome{margin-top:27px;padding:0 0 24px;border-bottom:1px solid var(--rule)}
+.welcome+.path{margin-top:25px}
+.welcome p{margin-top:8px;max-width:92ch;font-size:16px;line-height:1.58}
+.welcome a{font-weight:650}
+article :is(p,li,dd) a[href^="https://pilots.nimblebit.com/wiki/"]:after{content:"↗";display:inline-block;font-size:.74em;vertical-align:.12em;margin-left:.16em;font-weight:700}
+#glossary dl{margin:0}
+#glossary dt{font-size:1.02em;font-weight:750;color:var(--ink);margin:16px 0 2px}
+#glossary dt:target{color:var(--teal);border-left:4px solid var(--gold);padding-left:10px}
+#glossary dd{margin:0;padding:0 0 16px;border-bottom:1px solid var(--rule)}
+#glossary dd:last-child{border:0;padding-bottom:0}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .path p{font-size:15.5px;color:var(--muted);margin:7px 0 19px}
 .planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -316,6 +326,8 @@ h1{font-size:5cqw}
   footer{gap:6px}
 }
 @media(max-width:580px){
+  .welcome{margin-top:22px;padding-bottom:20px}
+  .welcome p{font-size:15px}
   .build-example{padding:16px}
   .build-example dl{grid-template-columns:repeat(2,1fr)}
   #purchases :is(td,th){padding:10px 6px;font-size:13px;vertical-align:middle}

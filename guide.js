@@ -82,7 +82,7 @@ function showPage() {
   document.title=(page.id==='overview'?'':page.dataset.title+' · ')+'Western Skies Pilot’s Guide · Pocket Pilots';
   menu(false);
   $('#content').focus({preventScroll:true});
-  if (dest?.matches('h3')) dest.scrollIntoView();
+  if (dest?.matches('h3, #glossary dt')) dest.scrollIntoView();
   else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',showPage);
@@ -200,6 +200,10 @@ for (const p of chapters){
     if(node.matches('h3')){
       item={id:node.id,title:node.textContent,context:p.dataset.title,body:''};
       index.push(item);
+    }else if(node.matches('#glossary dl')){
+      for(const term of node.querySelectorAll('dt')){
+        index.push({id:term.id,title:term.textContent,context:p.dataset.title,body:term.nextElementSibling.textContent});
+      }
     }else if(!node.matches('nav,.refs,.next,.crumb')) item.body+=' '+node.textContent;
   }
 }
@@ -210,7 +214,7 @@ function search(){
   const hits=index.map(item=>{
     const t=item.title.toLowerCase(), b=item.body.toLowerCase();
     const score=q?q.split(/\s+/).reduce((s,w)=>s+(t.includes(w)?5:b.includes(w)?1:-100),0)
-      : ['spending','materials','outstations','buy','jobs','member','fleet','planner'].includes(item.id)&&!item.model&&item.context!=='Aircraft explorer'?1:0;
+      : ['start','first-job','glossary','spending','materials','outstations','buy','jobs','member','fleet'].includes(item.id)&&!item.model&&item.context!=='Aircraft explorer'?1:0;
     return {...item,score};
   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,10);
   results.replaceChildren();

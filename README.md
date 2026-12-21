@@ -4,7 +4,9 @@
 
 One of our pilots earned $1,646 for flying mail from Snohomish to Port Townsend. That delivery also won the airport for Western Sky. Sometimes the job that helps the crew most is a few rows down the board.
 
-[Plan your next flight](https://chriscow.github.io/western-skies-pilots-guide/#member) if you’re deciding where to go today. If you have a little longer, follow one of our flights through the guide.
+New to Pocket Pilots? [Follow one of our flights to Whidbey](https://chriscow.github.io/western-skies-pilots-guide/#start), from picking a job to switching planes on the island. The [pilot glossary](https://chriscow.github.io/western-skies-pilots-guide/#glossary) explains airport codes and job labels, and [NimbleBit’s wiki](https://pilots.nimblebit.com/wiki/start.html) shows you around the game.
+
+If you’re already flying with us, [plan your next flight](https://chriscow.github.io/western-skies-pilots-guide/#member) or go straight to the topic you need.
 
 - [Western Sky’s spending plan](https://chriscow.github.io/western-skies-pilots-guide/#spending) puts Port Townsend’s gate first and a Puffin second. Use the [cash calculator](https://chriscow.github.io/western-skies-pilots-guide/#cash-check) to see what we’d have left after setting aside a week of supplies.
 - [Finding gate materials](https://chriscow.github.io/western-skies-pilots-guide/#materials) shows where to look for BUILD jobs, how to recognize a WSK delivery and why an airport might have none.
