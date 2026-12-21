@@ -109,12 +109,45 @@ function wrapTables() {
   });
 }
 const filters=$('#filters');
+const fares={
+  25: {1:1400,3:1920,9:2930,36:5650},
+  50: {1:1900,3:2610,9:3980,36:7670},
+  100:{1:2900,3:3980,9:6080,36:11700}
+};
+const runways=new Map();
+for (const row of $$('#fields tr[data-airport]')){
+  const code=row.dataset.airport;
+  runways.set(code, Number(row.cells[1].textContent.replace(/,/g,'')));
+  filters.elements.airport.add(new Option(row.cells[0].textContent,code));
+}
+// Replay the same landings for each model. This is only a runway comparison,
+// independent of the hypothetical passenger trip selected in the form.
+const sampleLengths=sample.map(r=>Math.min(runways.get(r.from),runways.get(r.to)));
+const coverage=new Map(fleet.map(p=>[p.id,sampleLengths.filter(ft=>ft>=p.runway).length]));
+for (const link of $$('a[data-example]')){
+  link.addEventListener('click',()=>{
+    const f=filters.elements;
+    filters.reset();
+    f.airport.value=link.dataset.example;
+    f.strip.value=runways.get(f.airport.value);
+    f.distance.value='25';
+    f.load.value='3';
+    f.earner.value='company';
+    f.sort.value='rate';
+    drawFleet();
+  });
+}
 function drawFleet(){
   const f=filters.elements;
   const seats=Number(f.load.value);
-  const fare={1:2900,3:3980,9:6080,36:11700}[seats];
+  const distance=f.distance.value;
+  const fare=fares[distance][seats]||0;
   const sorting=f.sort.value;
-  const rate=p=>(fare-p.cost)*60/p.minutes;
+  const view=f.earner.value;
+  const trip=p=>p.trips[distance];
+  const share=Math.round(fare*.30);
+  const net=p=>view==='pilot' ? fare-share : (view==='company' ? share : fare)-trip(p).cost;
+  const rate=p=>net(p)*60/trip(p).minutes;
   const fits=p=>p.name.toLowerCase().includes(f.model.value.trim().toLowerCase()) &&
     (!f.strip.value || p.runway<=f.strip.valueAsNumber) &&
     (!f.budget.value || p.price<=f.budget.valueAsNumber) &&
@@ -122,14 +155,18 @@ function drawFleet(){
     (!f.sar.checked || (p.seats<=60 && !p.engine.includes('jet'))) && p.seats>=seats;
   const rows=fleet.filter(fits).sort((a,b)=>sorting==='rate'?rate(b)-rate(a):
     (a[sorting]-b[sorting]) * (['price','runway'].includes(sorting)?1:-1));
-  $('#fleet-count').textContent=rows.length+' of '+fleet.length+' planes · '+
-    (fare?'100 nautical miles · '+cash(fare)+' before operating costs':'Choose a passenger count to compare hourly pay after costs.');
+  const basis={owner:'Owner pays costs',company:'Western Sky gets '+cash(share)+' before costs',pilot:'Pilot keeps 70% before fees'};
+  $('#fleet-count').textContent=rows.length+' of '+fleet.length+' planes · '+distance+' nm · '+
+    (fare?cash(fare)+' fare · '+basis[view]:'Choose a passenger count to compare earnings.');
   $('#catalog tbody').innerHTML=rows.map(p=>'<tr><td><a target="_blank" rel="noopener noreferrer" href="https://pilots.nimblebit.com/wiki/plane-'+p.id+'.html">'+p.name+'</a><small>'+p.engine+'</small></td>'+
-    [p.license,cash(p.price),num(p.runway),p.seats,num(p.cargo),p.speed,num(p.range),p.minutes,cash(p.cost),fare?cash(rate(p)):''].map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('') ||
-    '<tr><td colspan="11">No aircraft match these filters. Reset them or try a smaller passenger group.</td></tr>';
+    [p.license,cash(p.price),fare?cash(net(p)):'',fare?cash(rate(p)):'',coverage.get(p.id)+'/'+sample.length,trip(p).minutes,cash(trip(p).cost),num(p.runway),p.seats,num(p.cargo),p.speed,num(p.range)].map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('') ||
+    '<tr><td colspan="13">No aircraft match these filters. Reset them or try a smaller passenger group.</td></tr>';
 }
 filters.oninput=e=>{
   const f=filters.elements;
+  if(e.target===f.airport) f.strip.value=runways.get(f.airport.value)??'';
+  if(e.target===f.strip) f.airport.value='';
+  if(e.target===f.earner && !Number(f.load.value)) f.load.value='3';
   if (!Number(f.load.value) && f.sort.value==='rate'){
     if (e.target===f.sort) f.load.value='3';
     else f.sort.value='price';
@@ -149,7 +186,7 @@ function study(){
     data.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   $('#study-summary').innerHTML=table(['Job','Flights','Minutes','Pilot pay','Company share','Pilot pay per hour'],rows.map(r=>[
     r.type,r.count,r.minutes,cash(r.pilot),cash(r.share),'<b>'+cash(r.rate)+'</b><div class="rate" style="width:'+r.rate/rows[0].rate*100+'%"></div>']));
-  $('#receipts').innerHTML=table(['Flight','Job','Minutes on clock','Pilot pay','Company share'],sample.map((r,i)=>[i+1,r.type,r.minutes,cash(r.pilot),cash(r.share)]));
+  $('#receipts').innerHTML=table(['Flight','From','To','Job','Minutes on clock','Pilot pay','Company share'],sample.map((r,i)=>[i+1,r.from,r.to,r.type,r.minutes,cash(r.pilot),cash(r.share)]));
 }
 
 // Index each subsection separately, so a search lands on the relevant paragraph.
