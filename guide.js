@@ -20,6 +20,7 @@ const symbols = {
   people:'M13 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM2 20v-1a6 5 0 0 1 6-5h3a6 5 0 0 1 6 5v1M17 5a3.5 3.5 0 0 1 0 6.5M19 15q3 1 3 5',
   hangar:'M2 20V9l10-6 10 6v11H2ZM6 20v-9h12v9M6 14h12M6 17h12',
   network:'M6 7a2 2 0 1 0-4 0 2 2 0 1 0 4 0M21 5a2 2 0 1 0-4 0 2 2 0 1 0 4 0M14 18a3 3 0 1 0-6 0 3 3 0 1 0 6 0M5 9l4.5 6.5M18 7l-5.5 8.5M6 6.7l11-1.5',
+  wallet:'M19 8V4l-14 2Q3 6 3 8v10q0 2 2 2h15V8H3M20 12h-5v4h5',
   flag:'M5 22V4q4-3 8 0t8 0v10q-4 3-8 0t-8 0',
   list:'M3 4h18v16H3zM3 9h18M3 14.5h18M9 9v11',
   calc:'M5 2h14v20H5ZM8 6h8v3H8ZM8 13h.1M12 13h.1M16 13h.1M8 17h.1M12 17h.1M16 17h.1',
@@ -209,7 +210,7 @@ function search(){
   const hits=index.map(item=>{
     const t=item.title.toLowerCase(), b=item.body.toLowerCase();
     const score=q?q.split(/\s+/).reduce((s,w)=>s+(t.includes(w)?5:b.includes(w)?1:-100),0)
-      : ['outstations','buy','jobs','member','owner','fleet','planner'].includes(item.id)&&!item.model&&item.context!=='Aircraft explorer'?1:0;
+      : ['spending','materials','outstations','buy','jobs','member','fleet','planner'].includes(item.id)&&!item.model&&item.context!=='Aircraft explorer'?1:0;
     return {...item,score};
   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,10);
   results.replaceChildren();

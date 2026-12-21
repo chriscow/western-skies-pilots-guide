@@ -138,6 +138,27 @@
     ]) + (warning ? `<p>${warning}</p>` : "") + `<p class="note">${nextStep}</p>` + comparison;
   }
 
+  function purchase({ available, credit }, fields) {
+    const next = fields.purchase.value;
+    const stations = { "0S9": 1, puffin: 1, W10: 2, S43: 3, WN07: 4 }[next];
+    const plane = next === "puffin";
+    const price = plane ? fleet.find(p => p.id === next).price : network(1, 0, 0).gates;
+    const applied = plane ? 0 : Math.min(price, credit);
+    const cash = price - applied;
+    const reserve = network(stations, 0, 0).daily * 7 * 30;
+    const balance = available - cash - reserve;
+    const subject = plane ? "the Puffin" : "the gate at " + next;
+    const note = plane ? "Keep any gate credit for the next outstation." :
+      applied ? `This uses ${money(applied)} in gate credit and leaves ${money(credit - applied)} for later.` : "";
+    const advice = balance < 0 ? `Save another ${money(-balance)} to cover ${subject} and a week of supplies.` :
+      `You can cover ${subject} and a week of supplies with ${money(balance)} left over.`;
+    return metrics([
+      ["Cash for purchase", money(cash)], ["Supply reserve", money(reserve)],
+      [balance < 0 ? "Still needed" : "Cash left over", money(Math.abs(balance))]
+    ]) + `<p>${advice} ${note}</p>`;
+  }
+
+  connect("budget", "budget-result", purchase);
   connect("pay", "split-result", pay);
   connect("base", "base-result", base);
 

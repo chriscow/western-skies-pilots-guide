@@ -10,11 +10,11 @@
 <meta property="og:description" content="A Pocket Pilots strategy guide for Western Sky pilots.">
 <meta property="og:image" content="https://chriscow.github.io/western-skies-pilots-guide/assets/sound.png">
 <link rel="icon" href="assets/wings.svg">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="fleet.js?v=2"></script>
 <script defer src="study.js?v=2"></script>
-<script defer src="guide.js?v=3"></script>
-<script defer src="calculators.js?v=3"></script>
+<script defer src="guide.js?v=4"></script>
+<script defer src="calculators.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to guide</a>
@@ -42,14 +42,14 @@
         <a href="#member" class="primary">Plan your next flight <i data-icon="arrow"></i></a></div>
       </div>
       <section class="path">
-        <div class="row"><h2>What should Western Sky buy next?</h2><a class="more" href="#buy">Company buying guide <i data-icon="arrow"></i></a></div>
-        <p>With Paine Field open, we’d build our <a href="#outstations">first gate at Port Townsend</a>. A Puffin can haul the materials while the Swallow flies coastal searches.</p>
+        <div class="row"><h2>What should Western Sky buy next?</h2><a class="more" href="#spending">Full spending plan <i data-icon="arrow"></i></a></div>
+        <p>Fund Port Townsend’s gate first. Add a Puffin when we have a pilot for it, then check our bonuses before opening Whidbey.</p>
         <div class="planes">
-          <a href="#swallow"><span><b>Keep</b><abbr title="Private Pilot">PPL</abbr></span><img src="assets/swallow.svg" alt=""><strong>Swallow</strong><em>Already in our fleet</em></a>
-          <a href="#puffin"><span><b>01</b><abbr title="Multi-Engine">ME</abbr></span><img src="assets/puffin.svg" alt=""><strong>Puffin</strong><em>$220,000 · First gate</em></a>
-          <a href="#merlin"><span><b>02</b><abbr title="Private Pilot">PPL</abbr></span><img src="assets/merlin.svg" alt=""><strong>Merlin</strong><em>$125,000 · If needed</em></a>
+          <a href="#gate-first"><span><b>01</b><abbr title="Jefferson County International Airport">0S9</abbr></span><img src="assets/port-townsend.svg" alt=""><strong>Port Townsend</strong><em>$150,000 · First gate</em></a>
+          <a href="#puffin"><span><b>02</b><abbr title="Multi-Engine">ME</abbr></span><img src="assets/puffin.svg" alt=""><strong>Puffin</strong><em>$220,000 · 19 seats</em></a>
+          <a href="#whidbey"><span><b>03</b><abbr title="Whidbey Air Park">W10</abbr></span><img src="assets/whidbey.svg" alt=""><strong>Whidbey Air Park</strong><em>$150,000 · First gate</em></a>
         </div>
-        <div class="advisory"><i data-icon="people"></i><div><strong>Why keep the Swallow?</strong> Searches and tours from Port Townsend, Whidbey and Snohomish earned 86% of our company share in <a href="#study">24 flights</a>. We’d add a Merlin only if two pilots regularly want to fly those jobs at once.</div></div>
+        <div class="advisory"><i data-icon="people"></i><div><strong>Helping build the gate?</strong> Once we’ve paid for it, check Jobs at Paine Field for a <strong>BUILD</strong> flight to 0S9 marked WSK. <a href="#materials">Here’s how to find one.</a></div></div>
       </section>
       <section class="routes">
         <h2>Where to start</h2>
@@ -67,10 +67,32 @@
       <h2>Where should we fly next?</h2>
       <p>Before you take the top job on the board, open Company and see where a delivery would help Western Sky most. A short mail run from Snohomish to Port Townsend once won us the airport. The pilot earned just $1,646 from the job, but that landing let Western Sky <a href="#defense">collect fees on other pilots’ trips</a>.</p>
       <h3 id="choose">Choosing between two good jobs</h3>
-      <p>Open Company → Bases and check Paine Field (KPAE). While we’re building an <a href="#outstations">outstation</a>, look for materials tagged WSK going to that field. Once the first gate opens, look for jobs marked with Paine Field’s <a href="#tiers">daily goal</a>, even when you’re flying your own plane. One more delivery before midnight UTC can raise the bonus for everyone who helped, including you.</p>
+      <p>Open <strong>Company → Bases</strong> and find Paine Field (KPAE). If we’ve paid for a gate and it still needs materials, you can help by flying a <a href="#materials">BUILD job to the outstation</a>. Once our first gate opens, look for jobs marked with Paine Field’s <a href="#tiers">daily goal</a>, even when you’re flying your own plane. One more delivery before midnight UTC can raise the bonus for everyone who helped, including you.</p>
       <p>A close race in Company → Airports is a good reason to take a delivery to the field we want to hold. Once you’re there, a tour or search brings you back to the same airport and earns more <a href="#influence">influence</a>, the score that decides who holds the field. Check the standings again after landing. A teammate may have beaten you there.</p>
       <p>When we’re saving for a gate or another plane, a well-paid job in a shared aircraft with low running costs helps most. Every dollar we save on fuel and upkeep leaves another dollar in the treasury. You’ll earn money toward your next checkride at the same time.</p>
       <div class="note">Suppose you’re at Paine Field. A Snoqualmie Falls tour earns influence here when you return, while a delivery to Whidbey Air Park earns it at Whidbey. If neither airport needs attention, choose the job that leaves you with <a href="#jobs">more money when you get back</a>.</div>
+      <h3 id="materials">Finding gate materials on a WSK BUILD job</h3>
+      <p><strong>BUILD</strong> is the job type. <strong>WSK</strong> is Western Sky’s company tag. Look for both on a job bound for the airport where we’re building.</p>
+      <p>First open <strong>Company → Bases</strong> and look under Paine Field for Port Townsend (0S9). If we’ve only opened the base, there’s nothing to haul to Port Townsend yet. A Captain or higher has to <a href="#gate-first">pay for the gate at 0S9</a> first. Once the crew delivers all four tonnes, that gate stops needing materials.</p>
+      <div class="build-example">
+        <strong>What to look for on a flight from KPAE</strong>
+        <dl>
+          <div><dt>Job type</dt><dd>BUILD</dd></div>
+          <div><dt>Destination</dt><dd>0S9</dd></div>
+          <div><dt>Company</dt><dd>WSK</dd></div>
+          <div><dt>Gate progress</dt><dd>1.8 of 4 t</dd></div>
+        </dl>
+        <span>Example only. With 1.8 tonnes already delivered, the crew still needs 2.2 tonnes. A 200 kg Swallow delivery would bring the total to 2 tonnes.</span>
+      </div>
+      <ol>
+        <li><strong>Start at a different airport.</strong> The job flies <em>to</em> the construction site. For Port Townsend, try Paine Field, about 23 nautical miles away, or Snohomish (S43), about 30. Look for a departure airport 10–300 nautical miles from the gate.</li>
+        <li><strong>Open Jobs at your departure airport.</strong> Tap the filter above the list and choose <strong>All jobs</strong>. Anyone can carry materials, so start with the full board. Expand any folded rows, including jobs your plane can’t take.</li>
+        <li><strong>Find BUILD in the job list.</strong> Check that the destination is <strong>0S9</strong> (the first character is zero) and the company is <strong>WSK</strong>. The offer shows your load and how much the crew has delivered so far. Tap the job type for an explanation.</li>
+        <li><strong>Select the job and tap Fly.</strong> Check the flight plan and tap Take off. After landing, check the gate’s progress before going back for another load. Any pilot can help, including a First Officer in a personal plane.</li>
+      </ol>
+      <p><strong>Still can’t see it?</strong> If construction is active, try Map → Layers → Jobs. Look under More for BUILD and check the flight time limit. The map can list a job type even when there’s no matching flight. Its filters leave the airport board unchanged. If a job is blocked, tap the reason. If it’s absent, check another nearby board or the next refresh. Boards change every 30 minutes and another pilot may have taken the job.</p>
+      <p><strong>SUPPLY</strong> flights go the other way, into Paine Field to keep it running. They appear when base stock drops below half. Ordinary <strong>CARGO</strong> to 0S9 won’t advance construction either. A daily goal label tells you which flights count toward the bonus. The first goal starts only after our first gate is complete.</p>
+      <p class="hint">See NimbleBit’s <a href="https://pilots.nimblebit.com/wiki/job-kinds.html">job labels</a>, <a href="https://pilots.nimblebit.com/wiki/board.html">board filters</a>, <a href="https://pilots.nimblebit.com/wiki/map.html">map layers</a> and <a href="https://pilots.nimblebit.com/wiki/network.html">gate rules</a>.</p>
       <h3 id="request">Finding a plane and handing it off</h3>
       <p>In Company → Fleet, check where the plane is, who has it and which license you need. If a Swallow is available at a nearby field, try to get paid to go there. After landing, open Hangar and choose Switch to. When the trip would take most of your session, you can also spend one personal jump to go straight to an available plane.</p>
       <p>As long as you stay at the airport, the plane is yours for up to 12 hours after landing. That gives you time to come back for another flight. When you’re done for the day, try to park somewhere the next pilot can reach and choose <strong>Let others fly it</strong>. Leaving the airport also ends the hold, and a Captain can release it.</p>
@@ -92,6 +114,50 @@
       <p>If two of us are ready to fly the same route, we can each earn an extra 10% by flying in formation. The second plane must cruise within 10% of the leader’s speed. A Swallow and a Puffin are a good pair at 172 and 170 knots.</p>
       <p>Use the same departure airport, destination and stops. Take off within three minutes of each other and land within 15 minutes of each other. Tours, searches and jobs with their own flight paths don’t qualify. On a 20-minute job, waiting more than two minutes for your wingmate can eat up the hourly benefit.</p>
       <div class="refs"><a href="https://pilots.nimblebit.com/wiki/treasury.html">Treasury and holds</a><a href="https://pilots.nimblebit.com/wiki/board.html">Company jobs</a><a href="https://pilots.nimblebit.com/wiki/formation.html">Formation</a><a href="https://pilots.nimblebit.com/wiki/network.html">Daily goals</a><a href="https://pilots.nimblebit.com/wiki/influence.html">Race scoring</a></div>
+    </article>
+
+    <article id="spending" data-title="Spending plan" data-icon="wallet" data-group="Company guide">
+      <h2>Western Sky’s spending plan</h2>
+      <p><strong>Pay for Port Townsend’s first gate before buying the Puffin.</strong> As soon as construction jobs appear, our Swallow can make the first delivery while we save for the plane. Any pilot with cargo space can help.</p>
+      <table id="purchases"><thead><tr><th>Order</th><th>Purchase</th><th>Price</th><th>Total spent</th></tr></thead><tbody>
+        <tr><td>1</td><td><a href="#gate-first">Port Townsend gate</a> · 0S9</td><td>$150,000</td><td>$150,000</td></tr>
+        <tr><td>2</td><td><a href="#puffin">Puffin</a> · Multi-Engine</td><td>$220,000</td><td>$370,000</td></tr>
+        <tr><td>3</td><td><a href="#whidbey">Whidbey Air Park gate</a> · W10</td><td>$150,000</td><td>$520,000</td></tr>
+        <tr><td>4</td><td><a href="#snohomish">Snohomish gate</a> · S43</td><td>$150,000</td><td>$670,000</td></tr>
+        <tr><td>5</td><td><a href="#decatur">Decatur Shores gate</a> · WN07</td><td>$150,000</td><td>$820,000</td></tr>
+      </tbody></table>
+      <p class="hint">We already have Paine Field and a Swallow. The totals assume one gate at each new airport, one Puffin and no gate credit. Supplies, fuel and upkeep are separate. Check Company → Bases and Fleet for anything we’ve already bought.</p>
+      <div class="note"><strong>Flying materials today?</strong> Check for an unfinished gate first. Then open Jobs at a nearby airport and look for <a href="#materials">BUILD flights marked WSK</a> going to that gate.</div>
+      <h3 id="gate-first">Why the gate comes first</h3>
+      <p>Buying a Puffin today would give us 19 seats, but we’d still be waiting for someone to fund the gate before we could put a single kilogram toward it. Spend the first $150,000 at Port Townsend and every pilot can start looking for construction work.</p>
+      <p>Send a Captain, Deputy Chief or Chief Pilot to <strong>Port Townsend (0S9)</strong>. There, choose <strong>Company → Bases → Outstation here</strong>, select Paine Field if asked and pay for the first gate. The game applies gate credit first. A First Officer can fly the <a href="#materials">materials</a> as soon as the jobs appear.</p>
+      <p>The real payoff comes when the fourth tonne arrives. That opens the route to the field where we flew <a href="#station-evidence">nine round trips</a> and starts Paine Field’s $80,000 daily goal. On a day we hit exactly $80,000 in qualifying pay, the treasury earns another $40,000 and each participating pilot earns 25% extra on their own share of the work. Ordinary searches still help us earn money, but they won’t fill that goal.</p>
+      <h3 id="plane-timing">When to spend the next $220,000</h3>
+      <p>Check who can fly a twin and what they’ll carry next week. If a Multi-Engine pilot can help with construction and keep flying the featured charters, buy the <a href="#puffin">Puffin</a> as soon as we can afford it. There’s no reason to wait for the gate to open. Four tonnes take at least 20 loaded Swallow flights. A Puffin can do it in three.</p>
+      <p>After opening, a 38-passenger featured charter takes two full Puffin loads or ten Swallow loads. If we can get everyone there, the pilots earn a <a href="#tiers">50% completion bonus</a>. Keep the Swallow for searches and light trips. On a typical <a href="#short-hop">25 nm charter for three</a>, it leaves Western Sky $133 more after costs.</p>
+      <p>If nobody can fly the Puffin yet, keep saving while we use available planes. A pilot with a personal hauler can help. If we regularly need five to nine seats and have a Commercial pilot, consider a <a href="#alternatives">$150,000 Packhorse</a> in place of the Puffin. We’d buy a plane ahead of the gate only if it already has a pilot and enough paying work to justify the purchase on its own.</p>
+      <h3 id="after-puffin">When to add the next three airports</h3>
+      <p>Give Port Townsend a week. Record each day’s qualifying pay from Paine Field’s card, and compare it with the next goal in the <a href="#planner">base planner</a>. Check one day at a time because the bonus resets at midnight UTC. Spend on Whidbey when those short flights will let the crew earn more than it would with just Port Townsend.</p>
+      <p>Say we earn $120,000 in a day. Adding Whidbey raises the goal from $80,000 to $100,000. If we keep earning the same amount, our treasury bonus falls from $90,000 to $60,000.</p>
+      <p>Now suppose those extra flights bring us up to $150,000. The bonus rises to $112,500. Compared with the original $90,000, even after paying $1,200 for extra daily supplies, we’d have <strong>$21,300 more per day</strong>. Eight days like that would cover the new gate. This example compares just the bonuses and supplies. Check the ledger for any change in flight earnings and expenses, too.</p>
+      <p>Use the same test for <a href="#snohomish">Snohomish</a> at a $120,000 goal and <a href="#decatur">Decatur Shores</a> at $140,000. We’d reverse those two if we’re flying to the islands more often. A $600,000 second gate can wait until we routinely fill the Puffin and have a larger plane that fits both runways.</p>
+      <p><strong>When pilots are waiting for a plane,</strong> a new destination won’t get them airborne. Try a handoff first. If we keep missing profitable work, move a second Swallow ($95,000) for short hops or a <a href="#merlin">Merlin ($125,000)</a> for longer searches ahead of the next gate. The table leaves out both optional purchases.</p>
+      <h3 id="cash-check">How much cash should we keep?</h3>
+      <p>We’d keep a week of supplies in reserve in case nobody can fly them in. With one completed outstation, that’s $16,800. The gate and Puffin together cost $370,000, so <strong>$386,800</strong> covers both and that reserve before any gate credit. Leave enough for fuel and upkeep as well.</p>
+      <form id="budget" class="panel">
+        <div class="controls">
+          <label>Next purchase<select name="purchase">
+            <option value="0S9">1 · Port Townsend</option><option value="puffin">2 · Puffin</option><option value="W10">3 · Whidbey Air Park</option><option value="S43">4 · Snohomish</option><option value="WN07">5 · Decatur Shores</option>
+          </select></label>
+          <label>Cash after fuel and upkeep ($)<input name="available" type="number" min="0" value="250000" required></label>
+          <label>Unused gate credit ($)<input name="credit" type="number" min="0" value="0" required></label>
+        </div>
+        <div class="choices"><span>Example amounts only. Your entries stay in this tab.</span><button type="reset">Reset example</button></div>
+      </form>
+      <div id="budget-result" aria-live="polite"></div>
+      <p>Choose the next item in the table. The calculation assumes we’ve paid for the earlier items and sets aside a week of supplies at the new size. Credit only pays for gates. We can usually spend less on supplies by <a href="#supplies">flying them in</a>.</p>
+      <p>A Captain’s usual <a href="#govern">daily limit</a> is $250,000. One Captain paying full price for the first gate would have $100,000 left that day. A second authorized buyer could handle the plane, or the same Captain could wait for the reset at midnight UTC.</p>
+      <div class="refs"><a href="#outstations">Route map</a><a href="#buy">Company aircraft</a><a href="https://pilots.nimblebit.com/wiki/network.html">Gate costs and bonuses</a><a href="https://pilots.nimblebit.com/wiki/bases.html">Supply costs</a><a href="https://pilots.nimblebit.com/wiki/ranks.html">Spending limits</a><a href="https://pilots.nimblebit.com/wiki/plane-puffin.html">Puffin</a><a href="https://pilots.nimblebit.com/wiki/plane-swallow.html">Swallow</a></div>
     </article>
 
     <article id="airports" data-title="Airport control & events" data-icon="flag" data-group="Company guide">
@@ -129,6 +195,7 @@
     <article id="outstations" data-title="Bases &amp; outstations" data-icon="network" data-group="Company guide">
       <h2>Which outstations should we build?</h2>
       <p>Open our first outstation at <strong>Port Townsend (0S9)</strong>. We often flew searches from there, yet none of our 60 recorded flights linked it directly to Paine Field. One gate gives us regular jobs across the Sound and a paid way home.</p>
+      <p>Use the map to compare the cost of gates alone. Our <a href="#spending">company spending plan</a> shows where the Puffin fits between Port Townsend and Whidbey.</p>
       <div class="network-plan">
         <svg id="station-chart" viewBox="0 0 360 325" role="img" aria-label="Paine Field and four proposed routes. Port Townsend is west, Whidbey is northwest, Snohomish is east and Decatur Shores is farther to the northwest.">
           <defs>
@@ -169,7 +236,7 @@
       <p class="hint">The chart shows approximate distances from KPAE using <a href="#station-evidence">published airport coordinates</a>. To check any base, use Map → Find and tap the airport to read its type. Tap the base to see the reach ring, then use the ruler to check a route. <a href="#base-cost">Compare base types</a>.</p>
       <h3 id="port-townsend">1. Port Townsend (0S9)</h3>
       <p>Port Townsend figured in 19 of our 60 flights with recorded results. On nine of those trips, our pilot took off and landed right back at 0S9. In the <a href="#sample">24 flights we studied in detail</a>, five searches and a tour here earned Western Sky <strong>$31,785</strong> before expenses. With one gate, 0S9 gets a network job each half hour plus a job home to KPAE. That makes it easier to get the plane back to the next crew after a search.</p>
-      <p>At 0S9, a Captain or higher can choose <strong>Company → Bases → Outstation here</strong> and select KPAE if prompted. Check Paine Field’s board for WSK materials. At about 23 nm, the two fields are far enough apart for construction work. A <a href="#puffin">Puffin</a> can deliver the four tonnes in as few as three trips. A Swallow needs at least 20.</p>
+      <p>Once a Captain or higher has <a href="#gate-first">paid for the gate at 0S9</a>, check Jobs at Paine Field for <a href="#materials">BUILD flights to 0S9 marked WSK</a>. At about 23 nm, the two fields are far enough apart for construction work. A <a href="#puffin">Puffin</a> can deliver the four tonnes in as few as three trips. A Swallow needs at least 20.</p>
       <div class="note"><strong>Once the gate opens, give each flight a purpose.</strong> Fly the featured charter out of Paine Field to help reach the $80,000 daily goal. If a rival is closing in at Port Townsend, take a local search before heading home. The search can earn full <a href="#influence">airport influence</a> but adds nothing to the base goal. A network job pays 15% extra and earns half the usual influence. Building the gate alone won’t win the airport.</div>
       <h3 id="whidbey">2. Whidbey Air Park (W10)</h3>
       <p>Whidbey is the one we’d move to first if most of us fly in short sessions. We flew between KPAE and W10 four times, twice each way, with about nine minutes on the clock each time. On two other trips, our pilot flew from Port Townsend to Whidbey in 11 and 13 minutes.</p>
@@ -198,14 +265,14 @@
       </tbody></table>
       <p>The log records jobs our pilot chose. It can tell us where we liked to fly, but it can’t tell us how often a route appeared or what a new network will earn. Compare actual goal credit per hour, including time waiting for a return, once the first gate opens. Use <a href="#govern">the ledger</a> to check what we kept after expenses.</p>
       <p>The airport codes above link to the coordinates we used for straight-line distances from <a href="https://www.airnav.com/airport/KPAE">Paine Field</a>. Check the game’s ruler and WSK job tags before sending a plane to pick up materials.</p>
-      <div class="refs"><a href="#planner">Base planner</a><a href="#buy">Aircraft buying order</a><a href="https://pilots.nimblebit.com/wiki/network.html">Network jobs and gates</a><a href="https://pilots.nimblebit.com/wiki/bases.html">Base limits and supplies</a><a href="https://pilots.nimblebit.com/wiki/map.html">Airport cards</a><a href="https://pilots.nimblebit.com/wiki/pay.html">Short fields</a><a href="https://pilots.nimblebit.com/wiki/influence.html">Influence</a></div>
+      <div class="refs"><a href="#planner">Base planner</a><a href="#spending">Spending plan</a><a href="#buy">Company aircraft</a><a href="https://pilots.nimblebit.com/wiki/network.html">Network jobs and gates</a><a href="https://pilots.nimblebit.com/wiki/bases.html">Base limits and supplies</a><a href="https://pilots.nimblebit.com/wiki/map.html">Airport cards</a><a href="https://pilots.nimblebit.com/wiki/pay.html">Short fields</a><a href="https://pilots.nimblebit.com/wiki/influence.html">Influence</a></div>
     </article>
 
     <article id="owner" data-title="Running a company" data-icon="hangar" data-group="Company guide">
       <h2>Running our base at Paine Field</h2>
       <p>Suppose Western Sky pilots can earn $100,000 toward daily goals today. If we concentrate that work at one base with an $80,000 goal, the treasury earns a $50,000 bonus. Split it evenly between two identical bases and both finish short. That’s why we’d get one base paying regularly before opening a second.</p>
       <h3 id="found">When to spend the treasury on a plane</h3>
-      <p>Set aside $150,000 for <a href="#port-townsend">Port Townsend’s first gate</a>, less any gate credit. The <a href="#buy">company buying order</a> puts a Puffin first once we have a Multi-Engine pilot and a gate to build or larger groups to carry. Check Company → Fleet before approving a request. Someone else may already have bought the plane.</p>
+      <p>Our <a href="#spending">company spending plan</a> starts with $150,000 for Port Townsend’s first gate, less any gate credit. The Puffin comes next if we have a Multi-Engine pilot ready to haul materials and fly the featured charter. Check Company → Fleet before approving a request. Someone else may already have bought the plane.</p>
       <p>If two pilots keep asking for the Swallow, try arranging a handoff at Port Townsend or Snohomish. When one signs off where the other starts, a single plane can stay busy all day. If they keep missing good searches because both want to fly at once, we’d price a <a href="#merlin">second search plane</a>.</p>
       <h3 id="base-cost">How many outstations can we build?</h3>
       <p>A base gives your pilots company jobs at one airport. An <strong>outstation</strong> is another airport you connect to that base. When you finish building the first gate there, your pilots can carry loads between the two, and the base gets a daily earnings goal.</p>
@@ -219,7 +286,7 @@
       <div class="note">We’ve already paid for Paine Field. From here, <strong>$166,800</strong> covers our first gate and a full week of supplies if we buy every kilogram. Leave room for aircraft expenses, too. See the <a href="#outstations">four proposed outstations</a> or test another plan in the <a href="#planner">base planner</a>.</div>
       <h3 id="gates">Matching gates to planes</h3>
       <p>The number of gates determines how many passengers or how much freight an outstation can handle on one flight. Before sending a Captain to open one, check the map for an airport or seaplane base 10 to 300 nautical miles away that can supply building materials.</p>
-      <p>At the chosen site, a Captain, Deputy Chief or Chief Pilot can select Company → Bases → Outstation here and pay for the first gate. You’ll see jobs tagged with the company name on nearby boards. Any pilot can bring materials from within 300 nautical miles, up to two tonnes per flight. The gate opens when the last load arrives.</p>
+      <p>At the chosen site, a Captain, Deputy Chief or Chief Pilot can select Company → Bases → Outstation here and pay for the first gate. This lets pilots pick up <a href="#materials">BUILD jobs for WSK</a> at nearby airports. Anyone can bring materials, up to two tonnes per flight. The gate opens when the last load arrives.</p>
       <table><thead><tr><th>Gate added</th><th>Cost</th><th>Materials</th><th>New limit</th><th>Example aircraft</th></tr></thead><tbody>
       <tr><td>First</td><td>$150k</td><td>4 t</td><td>19 seats / 1.8 t</td><td>Puffin</td></tr>
       <tr><td>Second</td><td>$600k</td><td>8 t</td><td>85 seats / 9 t</td><td>Shire to Pelican</td></tr>
@@ -257,9 +324,9 @@
       <div class="refs"><a href="https://pilots.nimblebit.com/wiki/companies-intro.html">Founding</a><a href="https://pilots.nimblebit.com/wiki/bases.html">Bases</a><a href="https://pilots.nimblebit.com/wiki/network.html">Networks</a><a href="https://pilots.nimblebit.com/wiki/ranks.html">Rank powers</a><a href="https://pilots.nimblebit.com/wiki/treasury.html">Finances</a></div>
     </article>
 
-    <article id="buy" data-title="Aircraft buying order" data-icon="plane" data-group="Company guide">
-      <h2>What should Western Sky buy next?</h2>
-      <p>Keep the Swallow and set aside the money for <a href="#outstations">our first gate at Port Townsend</a>. Buy a <strong>$220,000 Puffin</strong> when a Multi-Engine pilot can put it to work on construction or regular group charters. A <strong>$125,000 Merlin</strong> comes second, and only if pilots keep missing longer searches while they wait for a plane.</p>
+    <article id="buy" data-title="Company aircraft" data-icon="plane" data-group="Company guide">
+      <h2>Which planes earn their keep?</h2>
+      <p>Keep the Swallow for coastal searches and add a Puffin for loads it can’t carry. Our <a href="#spending">spending plan</a> funds the gate at Port Townsend first. Here’s how our flights around Puget Sound shaped the fleet we’d use there.</p>
       <div class="note">Every flight in our <a href="#sample">24-flight sample</a> started or ended at Port Townsend, Whidbey Air Park or Snohomish. Based on published runway lengths, the Swallow, Puffin and Merlin could use both ends of all 24 trips. The Shire would miss every one.</div>
       <h3 id="swallow">Keep the Swallow on the coast</h3>
       <p>On one visit to Port Townsend, our pilot flew three sea searches in a row. The Swallow brought <a href="#sea">$17,391 to Western Sky</a> before expenses, and each landing helped us hold the field. A bigger cabin offers little advantage on a search, and the Swallow already cruises a little faster than the Puffin at 172 knots against 170.</p>
@@ -271,11 +338,11 @@
       </tbody></table>
       <p>We’d try to leave the Swallow at one of these fields for the next Private Pilot. Even the trip between them can help. A 17-minute mail run from Snohomish to Port Townsend put $744 on our side of the receipt before expenses and won Port Townsend back for Western Sky.</p>
       <p>Decatur Shores (WN07) is another good place to check. On a later visit, one Mount Olympus search and three tours there brought in $12,330 before costs.</p>
-      <h3 id="puffin">1. Buy a Puffin for the first gate</h3>
-      <p>Line up a pilot with the <a href="#licenses">Multi-Engine rating</a> and buy the Puffin when we’re ready to move gate materials or regularly have groups to carry. It takes 19 passengers or 1.8 tonnes, exactly what a <a href="#gates">one-gate outstation</a> can handle. It needs just 1,300 feet of runway, so we can use it across the Sound.</p>
+      <h3 id="puffin">A Puffin for freight and group charters</h3>
+      <p>After funding the gate, buy the <strong>$220,000 Puffin</strong> when a pilot with the <a href="#licenses">Multi-Engine rating</a> can use it regularly. It takes 19 passengers or 1.8 tonnes, exactly what a <a href="#gates">one-gate outstation</a> can handle. It needs just 1,300 feet of runway, so we can use it across the Sound.</p>
       <p>For the <a href="#port-townsend">Port Townsend outstation</a>, we’ll need to fly in four tonnes of materials. With a 200 kg hold, the Swallow needs at least 20 deliveries. A Puffin could do it in three, then carry full loads back to Paine Field once the gate opens. Those flights also give the pilot <a href="#twin-time">twin-engine hours</a> toward the Jet rating.</p>
-      <p>On a separate trip from Sea-Tac (KSEA) to Port Angeles (KNOW), our Swallow took four of 25 passengers. With all seats still available, a Puffin could take 19 and leave six for teammates. If the crew delivers everyone on a <a href="https://pilots.nimblebit.com/wiki/charters.html">shared charter</a> in time, each participant earns a 50% bonus. We’ve seen that group size once, so we’d base the purchase on the gate unless similar charters keep turning up.</p>
-      <h3 id="merlin">2. Add a Merlin if pilots have to wait</h3>
+      <p>On a separate trip from Sea-Tac (KSEA) to Port Angeles (KNOW), our Swallow took four of 25 passengers. With all seats still available, a Puffin could take 19 and leave six for teammates. If the crew delivers everyone on a <a href="https://pilots.nimblebit.com/wiki/charters.html">shared charter</a> in time, each participant earns a 50% bonus. We’ve seen that group size once at Sea-Tac. Paine Field’s <a href="#tiers">daily featured run</a> gives us a more dependable reason to buy those extra seats.</p>
+      <h3 id="merlin">A Merlin if pilots have to wait</h3>
       <p>Once the Puffin is busy hauling loads, watch what happens at Port Townsend and Snohomish. If two Private Pilots regularly want the Swallow at the same time, try a <a href="#request">handoff</a> first. If we still miss longer searches, our next pick is the <strong>$125,000 Merlin</strong>. It needs 2,100 feet of runway, well within the published lengths at both fields.</p>
       <p>Why pay $30,000 more than a second Swallow? On a direct 100-nautical-mile trip the Merlin saves four minutes for just $24 more in operating costs. A search has its own flight path, so compare actual flight clocks before counting on those savings. On a 25-nautical-mile hop both planes take 14 minutes. For short deliveries or regular trips to Monroe, we’d buy another $95,000 Swallow instead. It needs only 1,800 feet and carries 200 kg to the Merlin’s 140.</p>
       <p>If nobody’s waiting, keep the money. Check the <a href="#govern">company ledger</a> for what our planes earned after expenses, then ask the crew what they had to turn down.</p>
@@ -296,7 +363,7 @@
       <p>You’ll see the <a href="https://pilots.nimblebit.com/wiki/plane-goshawk.html">Goshawk</a> near the top. It takes the same 14 minutes as the Swallow and leaves us $499. At $6 extra per trip, it would take 1,667 trips just to recover the $10,000 price difference between two new planes. Its 2,400-foot minimum also rules out Monroe on the published numbers.</p>
       <h3 id="alternatives">When the Packhorse makes sense</h3>
       <p>If our regular pilots have Commercial but nobody can fly a twin yet, look for work that needs five to nine seats or more than 200 kg of cargo. The <strong>$150,000 Packhorse</strong> carries nine or 1.3 tonnes on 1,900 feet of runway. With nine aboard on that short charter, it leaves us $718 and saves two minutes over the Puffin.</p>
-      <p>Buy it first only if we can keep it busy on those loads. Otherwise we’d save the extra $70,000 for the Puffin. It carries ten more passengers, needs 600 fewer feet of runway and counts toward twin time. The Packhorse has a single engine.</p>
+      <p>Choose it in place of the Puffin only if we can keep it busy on those loads. Otherwise we’d save the extra $70,000 for the Puffin. It carries ten more passengers, needs 600 fewer feet of runway and counts toward twin time. The Packhorse has a single engine.</p>
       <h3 id="shire">Why we’d wait on the Shire</h3>
       <p>The <strong>$600,000 Shire</strong> seats 36 and carries up to 3.4 tonnes of freight. It can fly searches, but it needs 3,900 feet and a Multi-Engine pilot. That would put all three of our busiest search and tour fields out of reach on the published lengths below.</p>
       <p>Revisit the Shire when we regularly have more than 19 passengers or 1.8 tonnes to move between longer runways, such as Sea-Tac and Port Angeles. For network jobs, check the gates at both ends. One gate at either outstation still limits the load to what the Puffin can carry. Jets would also cost us both <a href="https://pilots.nimblebit.com/wiki/sar.html">searches</a> and <a href="https://pilots.nimblebit.com/wiki/tours.html">tours</a>.</p>
@@ -550,7 +617,7 @@
       <p>Our flight examples come from a study of build 255 and the flights we logged afterward. You can <a href="#study">check the 24 receipts</a> behind the earnings comparison. We’ve left out pilot names and account details. Before you fly across the map for a shared plane or a close airport contest, check Company in the game. The location and standings may have changed since our visit.</p>
       <p>Western Sky confirmed that <a href="#outstations">Paine Field is our Regional base</a>. Our proposed outstations draw on a wider <a href="#station-evidence">60-flight history</a> that includes those 24 receipts. The route chart shows where we’d build. For current construction, open Company → Bases.</p>
       <p>Other pilots have found different ways through the early licenses. In a <a href="https://www.reddit.com/r/PocketPilots/comments/1yafufl/progression/">discussion about getting past the Skylark</a>, some recommended coastal searches or a company plane. One solo pilot remembered going straight from the Skylark to a Puffin. That’s worth considering if you’d prefer to save your cash for a twin.</p>
-      <p>Our <a href="#buy">company buying order</a> combines those receipts with what we expect to haul for a first gate. The <a href="#runways">runway table</a> links to real airport records as a first estimate. We haven’t verified every length on the in-game cards. The short charter comparison uses published example fares and costs, so you can repeat it even when that job isn’t on your board.</p>
+      <p>Our <a href="#spending">company spending plan</a> combines those receipts with what we expect to haul for a first gate. The <a href="#runways">runway table</a> links to real airport records as a first estimate. We haven’t verified every length on the in-game cards. The short charter comparison uses published example fares and costs, so you can repeat it even when that job isn’t on your board.</p>
       <h3 id="keys">Reading the numbers</h3>
       <p>We measure distance in nautical miles (nm) and speed in knots (kt). A plane cruising at 180 knots covers 180 nautical miles in an hour at that speed in still air. Cargo is listed in kilograms (kg) or tonnes (t), with 1,000 kg to a tonne.</p>
       <p>Dollar amounts refer to game money. Reset times follow Coordinated Universal Time (UTC), so the game’s day may end before your local midnight. The <a href="#licenses">license table</a> explains the codes on the aircraft cards.</p>

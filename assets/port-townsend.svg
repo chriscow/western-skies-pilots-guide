@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 96">
+  <defs>
+    <linearGradient id="meadow" x2=".25" y2="1">
+      <stop stop-color="#e1d695"/><stop offset=".46" stop-color="#bcc787"/><stop offset="1" stop-color="#75a582"/>
+    </linearGradient>
+    <linearGradient id="bay" x2=".15" y2="1">
+      <stop stop-color="#b5dcd0"/><stop offset=".75" stop-color="#62b4b3"/><stop offset="1" stop-color="#2f8390"/>
+    </linearGradient>
+    <g id="fir">
+      <path d="M0 0v-8" stroke="#334d4c" stroke-width="1.6"/>
+      <path d="M0-28 4-16H2.5L6-9H4l4 6Q0 0-8-3l4-6h-2l3.5-7H-4Z" fill="#307770" stroke="#26545a" stroke-linejoin="round" stroke-width=".65"/>
+      <path d="m0-27 4 11H2l4 7H4l4 6-9 1 2-6h-2l2-6h-2Z" fill="#184655"/>
+    </g>
+    <g id="shed" stroke-linejoin="round" stroke-width=".85" stroke="#2c4855">
+      <path d="M0 0v-14l16-9 16 4v14Z" fill="#fff6de"/>
+      <path d="M0 0-15-6v-14l15 6Z" fill="#94aaa8"/>
+      <path d="M-17-20 1-29 17-23-1-13Z" fill="#2fac9b"/>
+      <path d="M1-29 18-25 34-19 17-22Z" fill="#106971"/>
+      <path d="M3-.5v-12l26-4v12Z" fill="#21485b"/>
+      <path d="M5-11 27-14.5v3L5-8Z" fill="#82bfc4" stroke="none"/>
+      <path d="M10-12v4m6-5v4m6-5v4" stroke="#233e50" stroke-width="1.5"/>
+      <path d="M-10-18 4-26m-9 10 14-8" stroke="#99e1cb"/>
+      <path d="m-12-15 9 3v4l-9-3Z" fill="#244858"/>
+    </g>
+  </defs>
+  <!-- A slice of the Olympic Peninsula above the bay -->
+  <path d="M107 40 132 27l8 1 14-8 7 1 14-10 9 8 6 2 10 9 9 5Z" fill="#9fbcc1"/>
+  <path d="m147 27 14-6 14-10 9 8 6 2 5 5-17-6 3 6-10-7-7 7 1-4Z" fill="#fff5dc" stroke="#789ba4" stroke-width=".55" stroke-linejoin="round"/>
+  <path d="m145 36 18-6 6-6 8 7 8-3 17 6-9 4Z" fill="#548d93"/>
+  <path d="M19 56Q38 44 73 43l111-11 35 6-9 4 23 5-13 6-23-1-37 8-22 9-27 1-37 9-38-4Z" fill="url(#bay)"/>
+  <path d="m180 57 26-2m8-8 14 .5m-32-6 11 .5m-9 8 13 .2m-96 22 17-2m-44 8 13-2" fill="none" stroke="#8ec8bc" stroke-linecap="round"/>
+  <!-- Bluff, grass and the taxi apron -->
+  <path d="m11 65 30-11 121-13 44 2-4 7-20 4-9 6-22 2-23 7-23 1-20 11-39 4-18-6Z" fill="#487974" stroke="#294958" stroke-linejoin="round" stroke-width=".8"/>
+  <path d="m11 65 25-15 50-12 49-5 31 2 18-2 22 10-6 5-21 3-9 6-22 1-22 7-22 1-22 11-38 5-17-6Z" fill="url(#meadow)" stroke="#406969" stroke-width=".8" stroke-linejoin="round"/>
+  <path d="m20 64 27-9 37-1-36 6Zm70-15 22-8 22-1-18 7Zm-42 29 20-7 22-3-11 6Z" fill="#eddf9c" opacity=".7"/>
+  <path d="m58 50 49-10 16 6-10 3 7 5-6 2-9-6-28 5 7 5-7 1Z" fill="#d0c8a9" stroke="#849a87" stroke-width=".7"/>
+  <path d="m44 52 20-2 24 3-34 6ZM90 43l17-2 20 3-14 4Z" fill="#547c6f" opacity=".65"/>
+  <use href="#fir" transform="translate(52 52) scale(.92)"/>
+  <use href="#fir" transform="translate(63 50) scale(1.25)"/>
+  <use href="#fir" transform="translate(74 49) scale(.83)"/>
+  <use href="#shed" transform="translate(83 50)"/>
+  <use href="#shed" transform="translate(54 56) scale(.67)"/>
+  <use href="#fir" transform="translate(29 60) scale(.87)"/>
+  <use href="#fir" transform="translate(19 64) scale(.62)"/>
+  <use href="#fir" transform="translate(40 58) scale(.61)"/>
+  <use href="#fir" transform="translate(157 38) scale(.62)"/>
+  <use href="#fir" transform="translate(164 38) scale(.46)"/>
+  <!-- Windsock and runway -->
+  <path d="M126 45h7m-4 0V16" fill="none" stroke="#254454" stroke-width="1.25"/>
+  <path d="m129 17 5-3v7Z" fill="none" stroke="#254454" stroke-width=".75"/>
+  <path d="M134 14q10-2 21 3v3q-10-2-21 1Z" fill="#ef6237" stroke="#a84f32" stroke-width=".65"/>
+  <path d="M138 14h4v5.2l-4 .6Zm8 .7 3 .7v3.5h-3Z" fill="#fff7df"/>
+  <g transform="matrix(1 -.19 1 .54 31 67)">
+    <path d="M-3-2h156v18H-3Z" fill="#f1dfb0"/>
+    <path d="M0 0h150v14H0Z" fill="#324e61" stroke="#1b4052"/>
+    <path d="M2 2h146M2 12h146" fill="none" stroke="#94acb0" stroke-width=".84"/>
+    <path d="M14 7h122" stroke="#fffbe4" stroke-dasharray="9 6" stroke-width="1.55"/>
+    <path d="M3 4h7M3 7h7M3 10h7m130-6h7m-7 3h7m-7 3h7" fill="none" stroke="#fff9dc" stroke-width="1.5"/>
+  </g>
+  <path d="m132 65 15-4 25-1-11 5Z" fill="#3e7970" opacity=".62"/>
+  <use href="#fir" transform="translate(157 62) scale(.56)"/>
+  <use href="#fir" transform="translate(148 66) scale(.79)"/>
+  <use href="#fir" transform="translate(138 66) scale(.48)"/>
+  <!-- Sail on the Sound -->
+  <path d="M216 43V25l-9 18Zm2-13v13l6-1Z" fill="#fff8de" stroke="#4c7d86" stroke-linejoin="round" stroke-width=".65"/>
+  <path d="m205 45 21-1-4 4h-13Z" fill="#1a4155"/>
+  <path d="M211 49h13m-29 5h13" stroke="#d1eece" stroke-linecap="round"/>
+</svg>
