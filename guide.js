@@ -123,10 +123,10 @@ function drawFleet(){
   const rows=fleet.filter(fits).sort((a,b)=>sorting==='rate'?rate(b)-rate(a):
     (a[sorting]-b[sorting]) * (['price','runway'].includes(sorting)?1:-1));
   $('#fleet-count').textContent=rows.length+' of '+fleet.length+' planes · '+
-    (fare?'100 nm direct · '+cash(fare)+' gross fare':'Choose a passenger load to see net pay per hour.');
+    (fare?'100 nautical miles · '+cash(fare)+' before operating costs':'Choose a passenger count to compare hourly pay after costs.');
   $('#catalog tbody').innerHTML=rows.map(p=>'<tr><td><a target="_blank" rel="noopener noreferrer" href="https://pilots.nimblebit.com/wiki/plane-'+p.id+'.html">'+p.name+'</a><small>'+p.engine+'</small></td>'+
-    [p.license,cash(p.price),num(p.runway),p.seats,num(p.cargo),p.speed,num(p.range),p.minutes,cash(p.cost),fare?cash(rate(p)):'—'].map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('') ||
-    '<tr><td colspan="11">No aircraft fit. Try a longer runway or reset the filters.</td></tr>';
+    [p.license,cash(p.price),num(p.runway),p.seats,num(p.cargo),p.speed,num(p.range),p.minutes,cash(p.cost),fare?cash(rate(p)):''].map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('') ||
+    '<tr><td colspan="11">No aircraft match these filters. Reset them or try a smaller passenger group.</td></tr>';
 }
 filters.oninput=e=>{
   const f=filters.elements;
@@ -147,9 +147,9 @@ function study(){
   }).sort((a,b)=>b.rate-a.rate);
   const table=(titles,data)=>'<table><thead><tr>'+titles.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+
     data.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-  $('#study-summary').innerHTML=table(['Work','Flights','Minutes','Pilot pay','Gross share','Pilot / hour'],rows.map(r=>[
+  $('#study-summary').innerHTML=table(['Job','Flights','Minutes','Pilot pay','Company share','Pilot pay per hour'],rows.map(r=>[
     r.type,r.count,r.minutes,cash(r.pilot),cash(r.share),'<b>'+cash(r.rate)+'</b><div class="rate" style="width:'+r.rate/rows[0].rate*100+'%"></div>']));
-  $('#receipts').innerHTML=table(['Flight','Work','Clock min','Pilot pay','Gross share'],sample.map((r,i)=>[i+1,r.type,r.minutes,cash(r.pilot),cash(r.share)]));
+  $('#receipts').innerHTML=table(['Flight','Job','Minutes on clock','Pilot pay','Company share'],sample.map((r,i)=>[i+1,r.type,r.minutes,cash(r.pilot),cash(r.share)]));
 }
 
 // Index each subsection separately, so a search lands on the relevant paragraph.

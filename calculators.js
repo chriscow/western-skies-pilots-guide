@@ -39,25 +39,29 @@
     const ownNet = gross * ownCut / 100;
     const gain = (gross * (30 - ownCut) - costs * 100) / 100;
     const hours = price / gain * minutes / 60;
-    const payback = !price ? "No outlay" : gain <= 0 ? "None"
+    const payback = !price ? "Free" : gain <= 0 ? "Never"
       : hours < 0.1 ? "Under 0.1 h" : `${count(Math.round(hours * 10) / 10)} h`;
     const insight = gain > 0
-      ? `Owning adds ${money(gain)} per trip to your pay, or ${hourly(gain)} per hour.`
-      : gain < 0 ? `Borrowing leaves you ${money(-gain)} more per trip.`
-        : "Your pay is the same either way.";
+      ? `You’d keep ${money(gain)} more per trip in your own plane, or ${hourly(gain)} more per hour.`
+      : gain < 0 ? `You’d keep ${money(-gain)} more per trip in the company plane because Western Sky pays the operating costs.`
+        : "You’d earn the same amount in either plane.";
+    const trips = gain > 0 && price ? Math.ceil(price / gain) : 0;
+    const recovery = trips
+      ? ` At that rate, it would take ${count(trips)} ${trips === 1 ? "trip" : "trips"} to earn back the purchase price.`
+      : "";
     return metrics([
-      ["Pilot / h · shared", hourly(sharedPilot)], ["Pilot / h · own", hourly(ownPilot)],
-      ["Buyer payback", payback]
+      ["Your hourly pay · shared", hourly(sharedPilot)], ["Your hourly pay · owned", hourly(ownPilot)],
+      ["Time to break even", payback]
     ]) + `
       <table>
-        <thead><tr><th>Per trip</th><th>Shared plane</th><th>Own plane</th></tr></thead>
+        <thead><tr><th>Per trip</th><th>Company plane</th><th>Your plane</th></tr></thead>
         <tbody>
-          <tr><td>Pilot net</td><td>${money(sharedPilot)}</td><td>${money(ownPilot)}</td></tr>
+          <tr><td>You keep</td><td>${money(sharedPilot)}</td><td>${money(ownPilot)}</td></tr>
           <tr><td>Company share</td><td>30%</td><td>${ownCut}%</td></tr>
-          <tr><td>Company net</td><td>${money(sharedNet)}</td><td>${money(ownNet)}</td></tr>
+          <tr><td>Western Sky keeps</td><td>${money(sharedNet)}</td><td>${money(ownNet)}</td></tr>
         </tbody>
       </table>
-      <p class="note">${insight} Each cycle takes ${count(minutes)} minutes including ground time.${sharedNet < 0 ? ` The shared plane draws ${money(-sharedNet)} from reserves each trip.` : ""}</p>`;
+      <p class="note">${insight}${recovery} The hourly rates allow ${count(minutes)} ${minutes === 1 ? "minute" : "minutes"} from one takeoff to the next.${sharedNet < 0 ? ` Western Sky would need ${money(-sharedNet)} from reserves to cover costs on each trip.` : ""}</p>`;
   }
 
   const sites = {
@@ -77,7 +81,7 @@
     document.getElementById("base-limit").textContent =
       `${count(site.reach)} nm reach · ${site.limit} outstations maximum`;
     if (stations > site.limit) {
-      return `<p class="note">You have ${stations} outstations. Reduce the total to ${site.limit} or fewer, or choose a larger base.</p>`;
+      return `<p class="note">This plan has ${stations} outstations, but the base can support only ${site.limit}. Reduce the total to ${site.limit} or fewer${site.limit < 6 ? " or choose a larger base" : ""}.</p>`;
     }
     // Count earlier gates at every station that has reached a higher level.
     const gates = stations * 150000 + (two + three) * 600000 + three * 2000000;
@@ -85,10 +89,10 @@
     const daily = (1 + stations) * 40;
     const budget = metrics([
       ["Construction", money(site.cost + gates)], ["Gate materials", `${tonnes} t`],
-      ["Supplies / week", money(daily * 7 * 30)]
-    ]) + `<p>The base costs ${money(site.cost)} and gates cost ${money(gates)}. Stock ${daily} kg per day, or ${count(daily * 7)} kg for a week.</p>`;
+      ["Weekly supply cost", money(daily * 7 * 30)]
+    ]) + `<p>The base costs ${money(site.cost)}${gates ? ` and the gates add ${money(gates)}` : ""}. To keep the base open, plan on ${daily} kg of supplies a day, or ${count(daily * 7)} kg a week.</p>`;
     if (!stations) {
-      return budget + '<p class="note">Complete the first outstation to unlock a daily goal. Until then, no goal bonuses apply.</p>';
+      return budget + '<p class="note">Finish the first gate at an outstation to unlock a daily goal. Until then, the crew can fly base jobs but can’t earn a daily bonus.</p>';
     }
 
     const goal = 60000 + one * 20000 + two * 50000 + three * 100000;
@@ -97,15 +101,15 @@
     const tier = tiers.filter(tier => earned >= target(tier)).at(-1);
     const company = Math.min(earned, goal * 2) * (tier?.treasury ?? 0) / 100;
     const nextStep = next
-      ? `Another <strong>${money(target(next) - earned)}</strong> by 00:00 UTC reaches ${next.threshold}% (${money(target(next))}). At that point the treasury earns ${money(target(next) * next.treasury / 100)} and participating pilots earn ${next.pilot}% on their eligible pay.`
-      : "The 200% cap is reached. Further jobs cannot raise today’s bonus at this base.";
+      ? `Earn another <strong>${money(target(next) - earned)}</strong> on qualifying jobs before midnight UTC to reach ${next.threshold}% of the goal (${money(target(next))}). That would bring Western Sky’s bonus to ${money(target(next) * next.treasury / 100)} and give each pilot an extra ${next.pilot}% of their qualifying pay.`
+      : "You’ve reached twice the goal. Further jobs here won’t increase the bonus, so check whether another base needs help before midnight.";
     const overCap = earned > goal * 2;
-    const personal = overCap ? "50% tier" : money(mine * (tier?.pilot ?? 0) / 100);
-    const warning = mine > earned ? "Your part cannot exceed the base’s eligible pay. Check both amounts."
-      : overCap ? "The total exceeds the cap. Check your personal settlement after midnight UTC." : "";
+    const personal = overCap && mine > 0 ? "50% rate" : money(mine * (tier?.pilot ?? 0) / 100);
+    const warning = mine > earned ? "Your pay can’t exceed the base total. Check that the total includes your flights."
+      : overCap && mine > 0 ? "Only pay up to twice the goal counts. Check your bonus in the game after midnight UTC to see how much of your flying qualified." : "";
     return budget + metrics([
-      ["Daily goal", money(goal)], [`Treasury +${tier?.treasury ?? 0}%`, money(company)],
-      [overCap ? "Pilot bonus" : `Your bonus +${tier?.pilot ?? 0}%`, mine > earned ? "—" : personal]
+      ["Daily goal", money(goal)], [`Company bonus (${tier?.treasury ?? 0}%)`, money(company)],
+      [overCap ? "Your bonus" : `Your bonus (${tier?.pilot ?? 0}%)`, mine > earned ? "Check pay" : personal]
     ]) + (warning ? `<p>${warning}</p>` : "") + `<p class="note">${nextStep}</p>`;
   }
 
