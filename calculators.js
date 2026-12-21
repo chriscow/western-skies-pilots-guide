@@ -24,7 +24,7 @@
       result.innerHTML = calculate(values, form.elements);
     }
     form.addEventListener("input", update);
-    form.addEventListener("reset", () => queueMicrotask(update));
+    form.addEventListener("reset", () => setTimeout(update, 0));
     form.addEventListener("submit", event => event.preventDefault());
     update();
   }
@@ -102,7 +102,7 @@
     const overCap = earned > goal * 2;
     const personal = overCap ? "50% tier" : money(mine * (tier?.pilot ?? 0) / 100);
     const warning = mine > earned ? "Your part cannot exceed the base’s eligible pay. Check both amounts."
-      : overCap ? "Only your pay credited before the cap earns the personal bonus." : "";
+      : overCap ? "The total exceeds the cap. Check your personal settlement after midnight UTC." : "";
     return budget + metrics([
       ["Daily goal", money(goal)], [`Treasury +${tier?.treasury ?? 0}%`, money(company)],
       [overCap ? "Pilot bonus" : `Your bonus +${tier?.pilot ?? 0}%`, mine > earned ? "—" : personal]
