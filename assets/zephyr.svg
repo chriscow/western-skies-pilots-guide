@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 96">
+  <defs>
+    <linearGradient id="skin" x2="0" y2="1">
+      <stop stop-color="#fffef8"/><stop offset=".5" stop-color="#fff7e5"/>
+      <stop offset=".77" stop-color="#e2dfd1"/><stop offset="1" stop-color="#8aa3af"/>
+    </linearGradient>
+    <linearGradient id="red" x2=".18" y2="1">
+      <stop stop-color="#ff6947"/><stop offset=".52" stop-color="#d63e31"/><stop offset="1" stop-color="#9d2729"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#d8e3de"/><stop offset=".47" stop-color="#7b929c"/><stop offset="1" stop-color="#1b4057"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".26" y2="1">
+      <stop stop-color="#5585a0"/><stop offset=".55" stop-color="#1f455d"/><stop offset="1" stop-color="#0f2c45"/>
+    </linearGradient>
+    <rect id="port" width="3.1" height="4.8" rx="1.45" fill="url(#glass)" stroke="#1b364b" stroke-width=".5"/>
+  </defs>
+  <g stroke="#304858" stroke-linejoin="round" stroke-width=".8">
+    <!-- Port wing and far engine -->
+    <path d="m100 44 48-15 4-8h3l-1 11-28 14Z" fill="#829aa6"/>
+    <path d="m147 30 5-9h3l-1 11Z" fill="#bc3331"/>
+    <path d="M154 39q0-3 5-3l24 1 10 5-10 4h-24q-5 0-5-3Z" fill="url(#steel)"/>
+    <!-- Swept T-tail -->
+    <path d="M161 42q18-4 24-11l24-18h12l-8 30Z" fill="url(#red)"/>
+    <path d="m192 28 27-9-1 5-35 10Zm-11 9 36-11-.6 2-40 11Z" fill="#fff5da" stroke="none"/>
+    <path d="m216 15-7 22" stroke-width=".6" stroke="#953130"/>
+    <path d="m194 14 14-4h14l4 3 6 3q-27 1-38-2Z" fill="url(#skin)"/>
+    <path d="m194 14 18-1 19 3-30-.3Z" fill="#bd3731" stroke="none"/>
+    <!-- Airliner fuselage -->
+    <path d="M8 53q1-4 13-7l9-5q4-2 15-2h124l37-2 20 3q5 1 5 3l-11 3-27 3-21 8q-6 3-20 3H40Q17 59 8 53Z" fill="url(#skin)"/>
+    <path d="M9 53q5-2 21-2h116q20 0 34-5l23-8 9 1-34 13q-10 3-28 3H39q-19 0-30-2Z" fill="url(#red)" stroke="none"/>
+    <path d="M25 56h127q12 0 22-2l-10 3H39Z" fill="#203f58" stroke="none"/>
+    <path d="m22 46 9-5h3l-4 5Zm11 0 3-5h4v5Z" fill="url(#glass)"/>
+    <path d="M19 47q-3 4 0 10m25-1V43q0-2 2-2h4q2 0 2 2v13Zm65 0V43q0-1 1-1h4q1 0 1 1v13Zm38-14h6v14h-6Z" stroke-width=".58" fill="none" stroke="#73888e"/>
+    <use href="#port" x="46.5" y="43.5"/>
+    <use href="#port" x="56" y="44"/>
+    <use href="#port" x="62" y="44"/>
+    <use href="#port" x="68" y="44"/>
+    <use href="#port" x="74" y="44"/>
+    <use href="#port" x="80" y="44"/>
+    <use href="#port" x="86" y="44"/>
+    <use href="#port" x="92" y="44"/>
+    <use href="#port" x="98" y="44"/>
+    <use href="#port" x="104" y="44"/>
+    <use href="#port" x="110.5" y="44"/>
+    <use href="#port" x="117" y="44"/>
+    <use href="#port" x="123" y="44"/>
+    <use href="#port" x="129" y="44"/>
+    <use href="#port" x="135" y="44"/>
+    <use href="#port" x="141" y="44"/>
+    <path d="m67 39-2-5h1l4 5m57 0-1-3 3 3" fill="#405567"/>
+    <path d="M31 58h8m118 1h6m45-17 9-1" stroke-width=".55" stroke="#657980"/>
+    <!-- Starboard engine, cowling, intake lip and exhaust -->
+    <path d="m170 45 24-3 3 5-10 5Z" fill="#8298a4"/>
+    <path d="m181 45 15 1v5l-13 2Z" fill="url(#steel)"/>
+    <path d="M158 43q14-2 29 2v8q-17 3-29 1-3-6 0-11Z" fill="url(#red)"/>
+    <path d="M163 44q10-1 22 2l-22-.5Z" fill="#ffbea1" stroke="none"/>
+    <path d="M181 44v10m-19-11v11m29-8v6" stroke-width=".65" stroke="#66484b"/>
+    <ellipse cx="158" cy="48.5" rx="2.6" ry="5.6" fill="#122d42" stroke="#9daeb3" stroke-width="1.4"/>
+    <!-- Swept low wing with a red winglet -->
+    <path d="m86 57 17-3 27 1 27 18-2 3-21-1-42-14Z" fill="url(#skin)"/>
+    <path d="m96 57 28 1 21 14m-23-5h14l13 4m-11-1-9-8m-8 8 7 4m-17-7 8 4" fill="none" stroke-width=".62" stroke="#78909a"/>
+    <path d="M93 60q39 13 62 14l-1 2-20-1Z" fill="#7b96a3" stroke="none"/>
+    <path d="m136 74 18-1 9-7h3l-8 11-17-1Z" fill="url(#red)"/>
+  </g>
+  <circle cx="230" cy="43" r="1" fill="#ed6f43"/>
+</svg>

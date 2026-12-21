@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Western Skies Pilot’s Guide · Pocket Pilots</title>
+<meta name="description" content="An independent Pocket Pilots wiki. Choose a plane, compare job profit, fly for a company and build a network with a daily goal your pilots can hit.">
+<meta name="theme-color" content="#102f43">
+<meta property="og:title" content="Western Skies Pilot’s Guide">
+<meta property="og:description" content="A Pocket Pilots strategy wiki for pilots and company owners.">
+<meta property="og:image" content="https://chriscow.github.io/western-skies-pilots-guide/assets/sound.png">
+<link rel="icon" href="assets/wings.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="fleet.js"></script>
+<script defer src="study.js"></script>
+<script defer src="guide.js"></script>
+<script defer src="calculators.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to guide</a>
+<header class="mast">
+  <div class="bar">
+    <button id="menu" aria-expanded="false" aria-controls="contents" aria-label="Open navigation" data-icon="menu"></button>
+    <a class="brand" href="#overview"><img src="assets/wings.svg" alt="" width="62" height="37"><span>Western Skies<small>Pilot’s Guide</small></span></a>
+    <button id="open-search" aria-label="Search the guide" aria-haspopup="dialog"><i data-icon="search"></i><span>Search the guide…</span><kbd>/</kbd></button>
+    <a class="official" href="https://pilots.nimblebit.com/wiki/index.html">Official wiki <i data-icon="out"></i></a>
+    <button id="theme" aria-label="Use dark theme" data-icon="moon"></button>
+  </div>
+</header>
+<div class="layout">
+  <aside id="contents">
+    <nav aria-label="Guide chapters" id="nav"></nav>
+    <div class="edition"><i data-icon="book"></i><div>Independent guide<br><a href="#sources">Build 260 · Dec 2026</a></div></div>
+  </aside>
+  <button class="shade" aria-label="Close navigation" tabindex="-1"></button>
+  <main id="content" tabindex="-1">
+    <noscript>The articles appear below in reading order. Enable JavaScript for search and calculators.</noscript>
+    <article id="overview" data-title="Overview" data-icon="home">
+      <div class="cover">
+        <div><h1>Western Skies<br>Pilot’s Guide</h1>
+        <p>A Pocket Pilots strategy wiki for pilots and company owners.</p>
+        <a href="#start" class="primary">Start here <i data-icon="arrow"></i></a></div>
+      </div>
+      <section class="path">
+        <div class="row"><h2>Recommended aircraft path</h2><a class="more" href="#buy">Full buying guide <i data-icon="arrow"></i></a></div>
+        <p>Start with the free trainer. Move up when you can fill the next plane.</p>
+        <div class="planes">
+          <a href="#skylark"><span><b>01</b>SPL</span><img src="assets/skylark.svg" alt=""><strong>Skylark</strong><em>Free starter</em></a>
+          <a href="#swallow"><span><b>02</b>PPL</span><img src="assets/swallow.svg" alt=""><strong>Swallow</strong><em>$95,000</em></a>
+          <a href="#puffin"><span><b>03</b>ME</span><img src="assets/puffin.svg" alt=""><strong>Puffin</strong><em>$220,000</em></a>
+          <a href="#shire"><span><b>04</b>ME</span><img src="assets/shire.svg" alt=""><strong>Shire</strong><em>$600,000</em></a>
+          <a href="#zephyr"><span><b>05</b>JET</span><img src="assets/zephyr.svg" alt=""><strong>Zephyr</strong><em>$1,900,000</em></a>
+        </div>
+        <div class="advisory"><i data-icon="people"></i><div><strong>Flying for a company?</strong> Borrow a Swallow. At Multi-Engine, <a href="#request">request a Puffin</a> for short runways and 19-seat jobs.</div></div>
+      </section>
+      <section class="routes">
+        <h2>Explore the guide</h2>
+        <div class="entries">
+          <a href="#jobs"><i data-icon="chart"></i><div><strong>Earn more per hour</strong><span>Pick a job that fits your time and your next landing.</span></div></a>
+          <a href="#licenses"><i data-icon="badge"></i><div><strong>Plan your next checkride</strong><span>Find the hours, landings and fees you still need.</span></div></a>
+          <a href="#owner"><i data-icon="hangar"></i><div><strong>Build a profitable company</strong><span>Choose a base, build the first gate and keep it supplied.</span></div></a>
+          <a href="#airports"><i data-icon="flag"></i><div><strong>Win and hold airports</strong><span>Put influence where it earns fees for your team.</span></div></a>
+        </div>
+      </section>
+      <div class="field"><div><small>Flight log · Puget Sound</small><h2>What paid best over 24 flights?</h2><p>Searches earned $22,406 per flight-clock hour in our Swallow sample. See how tours, medical deliveries and mail compared.</p><a href="#study" class="more">Read the flight analysis <i data-icon="arrow"></i></a></div><div class="mini" aria-hidden="true"><span>Search <b>$22.4k</b></span><div></div><span>Tour <b>$15.1k</b></span><div></div><span>Medical <b>$13.0k</b></span><div></div></div></div>
+    </article>
+
+    <article id="start" data-title="Getting started" data-icon="compass" data-group="Pilot guide">
+      <h2>Your first five flights</h2>
+      <p>Keep the free Skylark. Your first $1,500 has a better use than an aircraft upgrade. Spend it on the Private Pilot checkride as soon as you qualify.</p>
+      <h3 id="first">Choose a home you’ll return to</h3>
+      <p>Look for a runway with room to grow, a few short hops to other airports and a coast or a cluster of sights nearby. That combination gives you quick deliveries for landing counts and longer searches or tours for paid hours. A nearby regional airport gives you a second board if the first one is quiet.</p>
+      <p>The <a href="https://pilots.nimblebit.com/wiki/first-flight.html">introductory solo</a> starts you in a Skylark with $2,500 in the bank. Fly the circuit, sign in to keep playing and look at the result card. The first country stamp can make that first trip look far more profitable than the next one.</p>
+      <h3 id="private">Get Private Pilot quickly</h3>
+      <ol>
+        <li><strong>Visit three different airports.</strong> After the solo, take paid hops to two new fields. The New airports filter helps. Check the airport counter in Career.</li>
+        <li><strong>Fill the hours while you earn.</strong> Choose a longer search or tour when you have time away. Five short flights alone rarely cover the required two job hours. Free flights give no job time.</li>
+        <li><strong>Check all three counters.</strong> With five flights, two job hours and three airports, use Career → Licenses or the ready card and confirm the $1,500 fee. Later stages start their own hour counters.</li>
+        <li><strong>Look for a shared plane first.</strong> If you have access to a Swallow, meet it at its field and switch in Hangar. Flying solo? Compare the <a href="#swallow">two first purchases</a> before spending.</li>
+      </ol>
+      <h3 id="daily">A routine for every session</h3>
+      <p>Claim the stamp in Menu → <a href="https://pilots.nimblebit.com/wiki/jumps.html">Jumps</a>. Missed days preserve progress on the seven-stamp card. Save jumps for a plane or an event worth more than the time it takes to fly there.</p>
+      <p>Check Career for a ready rating, then check your company’s focus and the target airport leaderboard. Sort Jobs by hourly pay. Inspect warnings and the destination, choose Fly, then check the filed duration before takeoff. Flights continue while you’re away. Plan to return just after landing.</p>
+      <p>After landing, read the job amount separately from awards and stamps. Review any fee, rating bonus and influence change. Repeat with the next board, or <a href="#jobs">compare your alternatives</a> when the top offer leaves you far from useful work.</p>
+      <div class="refs"><a href="https://pilots.nimblebit.com/wiki/board.html">Job board</a><a href="https://pilots.nimblebit.com/wiki/licenses.html">Checkrides</a><a href="https://pilots.nimblebit.com/wiki/real-time.html">Real-time flights</a><a href="https://pilots.nimblebit.com/wiki/passport.html">Passport</a></div>
+    </article>
+
+    <article id="buy" data-title="Aircraft buying order" data-icon="plane" data-group="Pilot guide">
+      <h2>Which plane should you buy?</h2>
+      <p>For a regional pilot, I’d fly a Skylark, get access to a Swallow, then buy a Puffin. Keep that twin even after you move into larger charters. It can still reach the short strips where a jet has no work.</p>
+      <div class="note">These are choices for different stages. Skip any purchase that a shared aircraft already covers. Check both runways and the jobs you’ve actually missed in the <a href="#fleet">aircraft explorer</a>.</div>
+      <h3 id="skylark">01 · Keep the Skylark</h3>
+      <p>Three paying seats, 122 kt and a 1,400 ft runway requirement are plenty for a first license. The free trainer can fly searches and tours. If money is tight, fly it all the way to Multi-Engine and save the cost of an intermediate plane. Keep it parked as a backup or for <a href="#water">water training</a>.</p>
+      <h3 id="swallow">02 · Swallow or Bushmaster</h3>
+      <p><strong>Choose the $95,000 Swallow</strong> at Private Pilot for light charters, sea searches and tours from strips of at least 1,800 ft. Four seats and just 200 kg of freight are the trade for 172 kt cruise and 860 nm of range. Borrow one if you can.</p>
+      <p><strong>Choose the $75,000 Bushmaster</strong> if you keep seeing loaded jobs you can’t take. Six seats, 600 kg and 900 ft runway access are excellent value. At 125 kt it barely improves on trainer speed. The $110,000 Bison trades even more speed for 12 seats and 1.2 t at 1,000 ft.</p>
+      <p>The $105,000 Goshawk matches Swallow cruise and adds 100 kg but needs 600 ft more runway. The $125,000 Merlin reaches 200 kt at the expense of hold space. Take one of these only if it solves a frequent problem.</p>
+      <h3 id="commercial">Commercial · Usually skip a purchase</h3>
+      <p>Use the new VIP, executive and precious cargo jobs to save for Multi-Engine. Buy a <strong>$150,000 Packhorse</strong> if nine seats or 1.3 t will stay busy on 1,900 ft fields. The <strong>$320,000 Jackdaw</strong> makes sense on frequent, longer nine-seat trips. Both have a single engine and contribute no twin hours toward Jet.</p>
+      <h3 id="puffin">03 · Puffin for the first twin</h3>
+      <p><strong>$220,000 buys 19 seats, 1.8 t, 170 kt and a 1,300 ft runway minimum.</strong> This matches the first network gate, opens more strips than the Swallow and keeps search and rescue available. It can fit floats. Its real advantage is what it can carry and where it can go. Small loads are cheaper in the Swallow.</p>
+      <ul>
+        <li><strong>Budget twin.</strong> The $145,000 Twinhawk takes six people or 400 kg and needs 2,700 ft. With a Seaplane rating, the $125,000 Seal is a twin with eight seats, a 700 kg hold and a 1,600 ft minimum.</li>
+        <li><strong>Fast twin.</strong> At $400,000 the Monarch takes nine people at 290 kt. Choose it for premium jobs between 3,200 ft fields. The Tern needs Multi-Engine but has three engines. Choose an actual twin for Jet hours.</li>
+      </ul>
+      <h3 id="shire">04 · Shire when the loads grow</h3>
+      <p>If trips routinely outgrow the Puffin and both fields offer 3,900 ft, the <strong>$600,000 Shire</strong> raises capacity to 36 seats or 3.4 t. Keep it on larger charters and two-gate networks. If 4,400 ft fields dominate and 50 seats sell, go straight to the <strong>$1.2M Godwit</strong>. Its 282 kt cruise and 5.5 t hold still leave you eligible for searches.</p>
+      <h3 id="zephyr">05 · Zephyr when time pays</h3>
+      <p>The <strong>$1.9M Zephyr</strong> needs 5,400 ft and carries the same load as a Godwit at 445 kt. On a 100 nm trip it saves only four minutes in the published examples. Buy it when longer, well-filled trips justify the cash. Jets lose searches. For long, small VIP runs, compare the eight-seat $1.2M Stratus first.</p>
+      <h3 id="airliners">Airliners and heavy jets</h3>
+      <p>At ATP, the <strong>$2.7M Pelican</strong> fits a two-gate station exactly at 85 seats or 9 t on 4,400 ft. For three gates or a busy public board I’d jump to the <strong>$3.2M Gannet</strong> with 120 seats, 12 t and a 4,800 ft minimum. Check the country requirements before saving for either.</p>
+      <p>At Heavy, start with the $7M Kestrel if 6,800 ft is the local limit. For consistently full hub work the $14M Albatross has 300 seats, more range and the same cruise speed as the $28M Condor. Only pay for 400 seats if the extra demand is there. Fare growth slows beyond 150 passengers or 15 t. Heavy freight gets scarcer with each additional 10 t.</p>
+      <h3 id="shop">Test the purchase first</h3>
+      <p>For a few sessions, tally offers you missed for lack of seats, hold space or runway. Divide the purchase price by the extra net dollars per hour you expect over your current plane. An extra $2,000 per hour takes 110 hours to earn back a $220,000 Puffin before resale. If the gain is zero, keep saving.</p>
+      <p>Use Shop → Find a plane and fly a paid job to the seller. Stock rotates at 00:00 UTC. Check the confirmation for personal or company ownership. The old plane stays parked. Ordinary resale returns 55% locally or 35% remotely, subject to restrictions. A local Swallow sale saves $19,000 over a remote one.</p>
+      <div class="refs"><a href="https://pilots.nimblebit.com/wiki/fleet.html">Fleet specs</a><a href="https://pilots.nimblebit.com/wiki/buying.html">Shop and resale</a><a href="https://pilots.nimblebit.com/wiki/pay.html">Load economics</a><a href="https://pilots.nimblebit.com/wiki/plane-puffin.html">Puffin</a><a href="#fleet">Compare 32 planes</a></div>
+    </article>
+
+    <article id="jobs" data-title="Jobs & earnings" data-icon="chart" data-group="Pilot guide">
+      <h2>Earn more per hour</h2>
+      <p>Choose the best job you can finish before your next check-in. A ten-minute hop that sits on the ground for fifty minutes earns one fare that hour.</p>
+      <h3 id="rates">Read the board, then the clock</h3>
+      <p>Start with Best $ an hour. Boards refresh every 30 minutes and depend on the aircraft. Check the warning chips, where you’ll finish and what you can fly back. The board has already allowed for estimated operating costs. Subtracting them again understates the trip.</p>
+      <div class="note"><strong>Repeatable hourly pay</strong> = 60 × pilot earnings after deductions ÷ minutes from departure to the next departure. Include waits and empty repositioning. Leave out stamps and one-time awards. Use the <a href="#calculator">pay calculator</a> for a receipt you can break down.</div>
+      <p>Fares use distance at a reference 180 kt plus 15 minutes for the endpoints. Your actual flight time changes the hourly return. Try Direct first. At 100 nm a Swallow averages 42 minutes direct and 47 scenic. That’s 12% longer for a 10% passenger tip. At 25 nm both take about 14 minutes, so take the tip. Cargo gives no scenic tip.</p>
+      <h3 id="searches">Look for a coastal search first</h3>
+      <p>In our <a href="#study">24-flight sample</a>, searches earned roughly 48% more per flight-clock hour than tours. Near coastal sights, look for overdue divers, kayakers or rafts. Search and rescue (SAR) uses a double rate. Jets and aircraft with more than 60 passenger seats are ineligible.</p>
+      <p>The crew searches automatically and returns home. Finding the party adds 50%. At sea a kit drop adds 10% and a pickup adds 35%. A suitable floatplane can pick up in daylight on calm or moderate water below 16 kt of wind. A hoist-equipped helicopter is another option. Don’t count a rescue bonus twice or budget on a perfect outcome.</p>
+      <h3 id="fallback">When the best job is elsewhere</h3>
+      <table><thead><tr><th>Opportunity</th><th>How to use it</th></tr></thead><tbody>
+      <tr><td>Tour</td><td>Return to a useful field and earn influence there. Passengers get a photo automatically for a 25% tip. No unrated bad-weather penalty on tours.</td></tr>
+      <tr><td>Medical</td><td>Take a short run with a comfortable deadline. On time adds 30%, late loses 30%. Check the plan for holds.</td></tr>
+      <tr><td>Commercial</td><td>Check executive charters (2.2×), precious cargo (2×) and VIPs (1.8×) before leaving on a low-load flight.</td></tr>
+      <tr><td>Short strip</td><td>Landing a plane on an unpaved runway or one under 2,600 ft earns 10% more. Check the way out as well.</td></tr>
+      <tr><td>Paid route</td><td>After 10 flights, look for 3–6 legs you can finish. Each adds 15% of total base pay to the completion bonus. The displayed total already includes it.</td></tr>
+      </tbody></table>
+      <p>On a paid route, start each leg yourself in the same aircraft within 24 hours of the previous arrival. Switching jobs in that plane ends the route and costs the bonus. Four legs add 60% if you finish. A multi-stop free flight is a different feature.</p>
+      <h3 id="rep">Build income that lasts</h3>
+      <p>Every delivered job earns one point in one reputation category. Finding a search party adds two more. From zero, 2, 4, 7 and 12 successful searches reach levels 1–4. Each level adds 2% in that category, up to 20% and $5,000 a flight. Repeating a specialty pays off.</p>
+      <p>Use a new airport’s $250 stamp or a first country’s $5,000 reward to fund checkrides. Review Career → Awards for nearby milestones. A logged $30,696 search contained a $20,000 award, leaving $10,696 in repeatable job earnings.</p>
+      <div class="refs"><a href="https://pilots.nimblebit.com/wiki/pay.html">Fares</a><a href="https://pilots.nimblebit.com/wiki/scenic.html">Scenic</a><a href="https://pilots.nimblebit.com/wiki/landing-pay.html">Result card</a><a href="https://pilots.nimblebit.com/wiki/sar.html">Search and rescue</a><a href="https://pilots.nimblebit.com/wiki/routes.html">Routes</a><a href="https://pilots.nimblebit.com/wiki/skills.html">Reputation</a><a href="https://pilots.nimblebit.com/wiki/awards.html">Awards</a></div>
+    </article>
+
+    <article id="licenses" data-title="Licenses & ratings" data-icon="badge" data-group="Pilot guide">
+      <h2>Plan your next checkride</h2>
+      <p>Check Career → Licenses after each landing. Pay for each main license as soon as it opens. Hours for the next step start at the previous qualification.</p>
+      <h3 id="ladder">The fixed-wing ladder</h3>
+      <p>Student Pilot (SPL) is free. Use delivered airplane jobs for flight hours. Time spent on free flights or helicopter work won’t move your fixed-wing hour counter.</p>
+      <table><thead><tr><th>Step</th><th>What to log</th><th>Fee</th></tr></thead><tbody>
+      <tr><td>Private · PPL</td><td>5 flights, 2 job hours, 3 airports</td><td>$1,500</td></tr>
+      <tr><td>Commercial · CPL</td><td>10 hours since PPL, $20,000 earned on jobs, 8 airports</td><td>$10,000</td></tr>
+      <tr><td>Multi-Engine · ME</td><td>15 hours since CPL, 15 airports</td><td>$20,000</td></tr>
+      <tr><td>Jet · JET</td><td>ME and Instrument, 25 hours since ME, 15 twin airplane hours</td><td>$60,000</td></tr>
+      <tr><td>Airline Transport · ATP</td><td>100 hours and 5 hubs since Jet, 30 airports, 5 countries</td><td>$120,000</td></tr>
+      <tr><td>Heavy Jet · HVY</td><td>Since ATP, 100 hours, 10 hubs and 8 countries</td><td>$750,000</td></tr>
+      </tbody></table>
+      <p><strong>Use the first 15 of those 25 hours in a twin.</strong> A company Puffin counts. Then you can finish the last ten in whatever airplane earns best. There’s no need to buy a jet just to start the ATP clock. If you fly exclusively in the US and Canada, Jet is the practical ceiling until you can meet the five-country requirement.</p>
+      <h3 id="night">Night and Instrument pay back early</h3>
+      <p>After Private, take Night for $1,000 once you have three after-dark landings. A qualifying arrival adds 25% up to $5,000. That recovers the fee on $4,000 of eligible pay before splits.</p>
+      <p>Instrument (IFR) costs $5,000 after Private, ten job hours and three qualifying weather flights. Cloud or precipitation en route can give training credit. Pay depends on conditions at arrival. On an ordinary $10,000 arrival in poor weather, moving from −20% to +20% is a $4,000 swing before splits. Each adjustment caps at $5,000. Tours escape the penalty.</p>
+      <h3 id="water">Water, helicopter and balloon work</h3>
+      <p><strong>Seaplane.</strong> After Private, fit $22,000 floats on the Skylark and make three water landings on free flights. Pay $4,000 for the rating. Eligible jobs to seaplane bases pay 30% more, with about an 8% cruise penalty on floats. Test coastal demand this way before spending $80,000 to fit a Puffin.</p>
+      <p><strong>Helicopter.</strong> After Private, five job hours since Private and six airports unlock the $8,000 checkride. Start with an $85,000 Hummingbird for pad work. For hoists, sling loads and offshore work, compare the equipment before buying. Twin-Turbine, Heavy-Lift and Tiltrotor have their own progression.</p>
+      <p><strong>Lighter than Air.</strong> Three airplane job hours after Private and $6,000 open a separate path for balloons and airships. Save this for specialty flying if your priority is Jet.</p>
+      <div class="refs"><a href="https://pilots.nimblebit.com/wiki/licenses.html">All checkrides</a><a href="https://pilots.nimblebit.com/wiki/upgrades.html">Equipment</a><a href="https://pilots.nimblebit.com/wiki/fleet.html">Aircraft</a><a href="https://pilots.nimblebit.com/wiki/landing-pay.html">Arrival pay</a></div>
+    </article>
+
+    <article id="member" data-title="Flying for a company" data-icon="people" data-group="Company guide">
+      <h2>Make each flight count twice</h2>
+      <p>A shared plane gets you into better jobs without tying up cash. Your hours, reputation and stamps still advance. The company gets a share, and the airport where you finish can change hands.</p>
+      <h3 id="request">Find a plane and share it well</h3>
+      <p>Look for an active company with bases near your usual airports and planes you can already fly. Join by private invite. Open Company → Fleet to check license, location, pilot and hold. Take a paid flight there and choose Hangar → Switch to. One personal jump can also take you to an available company plane.</p>
+      <p>After landing, a plane can stay reserved for you for 12 hours while you remain there. Use <strong>Let others fly it</strong> when finished. A Captain can release a hold. Avoid parking scarce aircraft far from the next pilot.</p>
+      <p>Need a twin? In Shop choose <strong>Ask</strong> with the company tag. One request stays open for three days. If approved, the plane is held for you for 12 hours. Request a Puffin once the company can cover both the purchase and the next gate.</p>
+      <h3 id="split">Who keeps the fare?</h3>
+      <table><thead><tr><th>Plane and job</th><th>Pilot share</th><th>Treasury</th><th>Pays costs</th></tr></thead><tbody>
+      <tr><td>Shared plane, any job</td><td>70%</td><td>30%</td><td>Company first</td></tr>
+      <tr><td>Own plane, internal job</td><td>90%</td><td>10%</td><td>Pilot</td></tr>
+      <tr><td>Own plane, ordinary job</td><td>100%</td><td>0%</td><td>Pilot</td></tr>
+      </tbody></table>
+      <p>These are shares before service fees and operating costs. On a shared plane, fuel and upkeep come out of the company share, then the treasury. A shortfall falls to the pilot. Company work includes base, network and supply jobs. An outside sponsorship is different.</p>
+      <div class="note"><strong>A real charter.</strong> W10 to KPAE paid $1,710. The company took $513 and paid $50 to operate the Swallow, keeping $463. The pilot paid a $90 service fee and kept $1,107. Flying the identical ordinary job in a personal Swallow would leave $1,570, assuming the same fee. <a href="#calculator">Test another receipt</a>.</div>
+      <h3 id="choose">Pick the job for today’s objective</h3>
+      <ul>
+        <li><strong>Build the treasury.</strong> Look for high-value work with low operating costs on the company aircraft. Once you’ve flown ten jobs, you may put in up to $25,000 per UTC day. Keep enough for your next checkride. Confirm the deposit on the treasury statement.</li>
+        <li><strong>Earn a bonus yourself.</strong> Look for the chip naming the base’s daily goal. Help finish a featured charter or close the gap to the next <a href="#tiers">bonus tier</a>. Personal aircraft can fly the company’s work too.</li>
+        <li><strong>Win a field.</strong> Land ordinary jobs there, or run tours and searches from it. Your own plane earns influence and full delivery credit in the weekly race even when the treasury gets no share.</li>
+      </ul>
+      <p>After ten company jobs, leadership can pay you up to $25,000 a day. These transfers do not count as license earnings. Jobs flown on a shared plane and the company’s own work in a personal plane count toward eligibility.</p>
+      <h3 id="formation">Pair up for a 10% bonus</h3>
+      <p>A Swallow and Puffin cruise within 10% of each other. Choose a point-to-point trip with the same endpoints and stops. Take off within three minutes and land within fifteen minutes of each other. Each pilot earns 10% more. Tours, searches and custom flight paths don’t qualify. On a 20-minute trip, waiting longer than two minutes can erase the hourly advantage.</p>
+      <div class="refs"><a href="https://pilots.nimblebit.com/wiki/treasury.html">Treasury and holds</a><a href="https://pilots.nimblebit.com/wiki/board.html">Company jobs</a><a href="https://pilots.nimblebit.com/wiki/formation.html">Formation</a><a href="https://pilots.nimblebit.com/wiki/influence.html">Race scoring</a></div>
+    </article>
+
+    <article id="owner" data-title="Running a company" data-icon="hangar" data-group="Company guide">
+      <h2>Build one profitable network</h2>
+      <p>Start with a shared earner, one well-supplied base and one useful outstation. A small team that hits its daily goal can earn more than the same pilots spread over two unfinished goals.</p>
+      <h3 id="found">Before opening a base</h3>
+      <p>Founding costs the Chief Pilot $50,000 personally. The new treasury starts empty. Recruit up to 20 pilots in total, preferably with overlapping routes and staggered play times. Agree on a private place to coordinate aircraft handoffs, target airports and daily goals. The game has no team chat.</p>
+      <p>Before buying a plane, identify at least one licensed pilot who will use it. A Swallow suits light jobs from 1,800 ft strips. At shorter strips consider a Bushmaster. If members already own capable planes, let them earn influence and make deposits while saving for the first base. Duplicate a shared plane only when two pilots regularly need it at once.</p>
+      <h3 id="base-cost">Budget for a working base</h3>
+      <p>Open the airport card to verify its type. Choose the smallest base that reaches your frequent destinations and can support the intended fleet. A base alone opens company jobs. The daily goal starts with a completed outstation.</p>
+      <table><thead><tr><th>Type</th><th>Base</th><th>Reach</th><th>Stations</th><th>With first gate</th></tr></thead><tbody>
+      <tr><td>Airstrip</td><td>$150k</td><td>220 nm</td><td>2</td><td>$300k</td></tr>
+      <tr><td>Regional</td><td>$500k</td><td>600 nm</td><td>4</td><td>$650k</td></tr>
+      <tr><td>Hub</td><td>$1.5M</td><td>1,500 nm</td><td>6</td><td>$1.65M</td></tr>
+      </tbody></table>
+      <p>Those figures exclude planes, supplies and existing gate credits. The company can run up to eight bases. Helipads and seaplane bases cannot host a base. A seaplane base can be an outstation.</p>
+      <div class="note"><strong>Paine Field example.</strong> Check KPAE’s in-game type first. If it’s Regional, reserve $650,000 for the base and first gate. Add $16,800 for a full week of purchased supplies at one station, then keep a separate aircraft operating reserve. Use the <a href="#planner">base planner</a> for other layouts.</div>
+      <h3 id="gates">Choose a gate and a plane together</h3>
+      <p>Send a Captain or higher to the outstation site within base reach. It needs a source of materials 10–300 nm away. Open Company → Bases → Outstation here. Pay for the gate, then look for tagged materials within 300 nm. Anyone may deliver them, up to 2 t per trip.</p>
+      <table><thead><tr><th>Gate added</th><th>Cost</th><th>Materials</th><th>New limit</th><th>Fleet fit</th></tr></thead><tbody>
+      <tr><td>First</td><td>$150k</td><td>4 t</td><td>19 seats / 1.8 t</td><td>Puffin</td></tr>
+      <tr><td>Second</td><td>$600k</td><td>8 t</td><td>85 seats / 9 t</td><td>Shire to Pelican</td></tr>
+      <tr><td>Third</td><td>$2M</td><td>15 t</td><td>Runway limit</td><td>Gannet or larger</td></tr>
+      </tbody></table>
+      <p>Both ends constrain the job. Upgrading just one end of a one-gate pair won’t increase the through load. Seaplane stations reach full capacity at two gates. With full loads where possible, the first 4 t need at least 20 Swallow trips versus three Puffin trips. Ask for help with materials before buying a plane just for construction.</p>
+      <h3 id="tiers">Concentrate daily flying</h3>
+      <p>Set Today’s focus to one base. The tag helps coordinate and carries no extra pay. Prioritize the featured run, then network jobs, supply deliveries and materials marked for that goal. Completing every seat of the shared featured run adds 50% for participants. Network jobs pay 1.15× and can link two outstations belonging to the same base. Connecting runs between bases also pay 1.15× but don’t fill a goal. Local jobs outside the network don’t fill it either.</p>
+      <p>The goal is $60,000 plus $20,000, $50,000 or $100,000 per station at one, two or three gates respectively. For one single-gate station, here’s what the base card needs to show by 00:00 UTC.</p>
+      <table><thead><tr><th>Threshold</th><th>Credited pay</th><th>Treasury bonus</th><th>Pilot bonus on own part</th></tr></thead><tbody>
+      <tr><td>100%</td><td>$80,000</td><td>$40,000</td><td>25%</td></tr>
+      <tr><td>150%</td><td>$120,000</td><td>$90,000</td><td>35%</td></tr>
+      <tr><td>200%</td><td>$160,000</td><td>$160,000</td><td>50%</td></tr>
+      </tbody></table>
+      <p>The highest tier applies to qualifying pay up to twice the goal. Personal bonuses arrive on the next visit after midnight. For example, $100,000 at one such base yields $50,000 for the treasury. Splitting it equally across two identical bases yields zero bonus. After 200%, redirect the next crew to another achievable target.</p>
+      <h3 id="supplies">Protect tomorrow’s income</h3>
+      <p>A base starts with 500 kg. It consumes 40 kg daily plus 40 kg per built outstation. At one station that’s 80 kg a day, or $2,400 if bought. Below half full, look within 300 nm for supply jobs paying 1.15×. Buy at $30/kg if nobody can deliver in time. Running dry stops work and Base Jumps.</p>
+      <p>Supplied bases add one company jump at Thursday 00:00 UTC, two at a hub. Four daily successes at a base in one week earn another. A First Officer may use one Base Jump daily after the first two days if allowed. Personal aircraft stay behind. Use jumps to get pilots back to productive boards. For idle planes, compare a jump with the company ferry, which takes twice the normal time and operating cost.</p>
+      <h3 id="govern">Delegate and review weekly</h3>
+      <ul>
+        <li><strong>Control spending.</strong> The Captain default is $250,000 per UTC day. Raise it to $1M or $5M for planned expansion. Unlimited makes the Captain a Deputy, with powers including sales, closures, pilot payments and alliances.</li>
+        <li><strong>Audit income.</strong> In Company → Ledger, check flight shares after costs and fees by field. Use Operations → Finances for seven days. Separate pilot deposits from operating profit and compare bonuses, supply costs and aircraft use.</li>
+        <li><strong>Expand on evidence.</strong> Going from one gate to two at a single station raises the daily target from $80,000 to $110,000. Wait until pilots can routinely serve the extra work, both runways fit and gate size is the actual limit.</li>
+      </ul>
+      <div class="refs"><a href="https://pilots.nimblebit.com/wiki/companies-intro.html">Founding</a><a href="https://pilots.nimblebit.com/wiki/bases.html">Bases</a><a href="https://pilots.nimblebit.com/wiki/network.html">Networks</a><a href="https://pilots.nimblebit.com/wiki/ranks.html">Rank powers</a><a href="https://pilots.nimblebit.com/wiki/treasury.html">Finances</a></div>
+    </article>
+
+    <article id="airports" data-title="Airport control & events" data-icon="flag" data-group="Company guide">
+      <h2>Win the airports worth keeping</h2>
+      <p>For income, prioritize fields that already attract other pilots. For control, compare the lead you need to overcome with the value of deliveries your crew can actually fly there.</p>
+      <h3 id="influence">Where influence lands</h3>
+      <p>Ordinary deliveries usually earn their job value at the arrival airport. Fly <strong>to</strong> the field you want, or launch a search or tour that returns there. In one Paine Field tour, the weekly counter rose from $1,620 to $6,700, exactly the $5,080 job value. The photo tip added no extra influence. Let the board refresh before treating missing credit as lost.</p>
+      <ul>
+        <li>Network and connecting jobs earn half influence. An Out event scores at departure. A sponsored job scores for the sponsor.</li>
+        <li>Lead the field with at least $2,000 to hold it. A base or outstation doesn’t guarantee ownership. Helipads and seaplane bases can’t be held.</li>
+        <li>The week changes Thursday at 00:00 UTC. Your company’s score is this week plus half the previous week. Older work expires. Each pilot can contribute $250,000 per airport each week.</li>
+      </ul>
+      <div class="note"><strong>Example.</strong> Last week’s $40,000 and this week’s $12,000 give you $32,000 now. Without more flying you’ll have $6,000 after rollover. Check the rival’s recent activity before spending the evening defending a lead.</div>
+      <h3 id="defense">Run a defense shift</h3>
+      <p>Check the podium on the airport card. Send your first pilot to a close race with meaningful fees. In Puget Sound you could land paid mail at 0S9, then fly local searches as the board refreshes. If the leader is out of reach or your pilot is near the cap, rotate in a teammate or try WN07. Recheck current standings each time.</p>
+      <p>Holders take a 5% fee from non-allied outsiders for each eligible endpoint. A trip may incur two fees. A company base can earn fees when the field is unheld. Compare fees in Ledger with the time spent defending. Up to three alliances waive fees both ways. Check how much your own pilots would save against what the treasury gives up.</p>
+      <p>A small sponsored job costs $6,600 and invites an outside pilot to fly for you. Sponsored influence has a separate $250,000 limit per airport per week. At 5% you need $132,000 in additional fee-bearing traffic just to recover that spend from fees. Save sponsorships for hard-to-reach, valuable targets. Unflown jobs refund after 48 hours.</p>
+      <h3 id="race">The weekly company race</h3>
+      <p>Race scoring includes full delivery value before tips, costs or splits, plus fees collected and daily treasury bonuses. Your own plane counts, network deliveries count in full and there’s no airport cap on the race. A $20,000 network job in a shared plane with $2,000 costs and no extras gives four different results.</p>
+      <table><thead><tr><th>Pilot</th><th>Company net</th><th>Airport influence</th><th>Race delivery</th></tr></thead><tbody>
+      <tr><td>$14,000</td><td>$4,000</td><td>$10,000</td><td>$20,000</td></tr></tbody></table>
+      <p>Traffic helps everyone. At 12, 50 and 160 landing points the board gains one, two or three extra offers and 5%, 10% or 15% more pay. A landing gives one point plus one for each $20,000 of job pay. Points halve every 15 days. Concentrating flights can improve the board while attracting competition.</p>
+      <h3 id="events">Weekend events</h3>
+      <p>Check World before Friday 06:00 UTC. Event deliveries count by passengers or 100 kg of freight. They pay 1.3× before the shared target and 1.1× after it. Each contributor, including a solo pilot, can earn $60,000 cumulatively at the shared target and up to $80,000 at twice the target. Compare the bonus with the empty time to get there and back. Skip distant events when a local daily goal is close.</p>
+      <p>Recruit at least a day in advance. Company delivery credit starts a day after joining. Land and report before Monday 06:00 UTC for company trophies. A timely landing that syncs late can count personally. Holding the most airports inside the event region at the close is a separate trophy.</p>
+      <div class="refs"><a href="https://pilots.nimblebit.com/wiki/influence.html">Influence and fees</a><a href="https://pilots.nimblebit.com/wiki/levels.html">Airport levels</a><a href="https://pilots.nimblebit.com/wiki/alliances.html">Alliances</a><a href="https://pilots.nimblebit.com/wiki/contracts.html">Sponsorship</a><a href="https://pilots.nimblebit.com/wiki/events.html">Events</a></div>
+    </article>
+
+    <article id="fleet" data-title="Aircraft explorer" data-icon="list" data-group="Tools" class="wide">
+      <h2>Aircraft explorer</h2>
+      <p>Compare 32 fixed-wing aircraft sold in the shop. Enter the shorter runway at your two airports, then pick a passenger load to compare the same 100 nm job.</p>
+      <form id="filters" class="panel">
+        <div class="controls">
+          <label>Name<input type="search" name="model" placeholder="All planes"></label>
+          <label>Budget ($)<input type="number" name="budget" min="0" placeholder="Unlimited"></label>
+          <label>Runway (ft)<input type="number" name="strip" min="0" placeholder="Any length"></label>
+          <label>Load<select name="load"><option value="0">All aircraft</option><option value="1">1 passenger</option><option value="3">3 passengers</option><option value="9">9 passengers</option><option value="36">36 passengers</option></select></label>
+          <label>Sort by<select name="sort"><option value="price">Lowest price</option><option value="rate">Highest $/h</option><option value="runway">Shortest runway</option><option value="seats">Most seats</option><option value="speed">Fastest cruise</option><option value="range">Longest range</option><option value="cargo">Most cargo</option></select></label>
+        </div>
+        <div class="choices"><label><input type="checkbox" name="twin">Twins only</label><label><input type="checkbox" name="sar">SAR eligible</label><button type="reset">Reset</button></div>
+      </form>
+      <p class="hint" id="fleet-count" aria-live="polite"></p>
+      <div class="scroll"><table id="catalog"><thead><tr><th>Plane</th><th>License</th><th>Price</th><th>Runway<br>ft</th><th>Seats</th><th>Cargo<br>kg</th><th>Cruise<br>kt</th><th>Range<br>nm</th><th>Trip<br>min</th><th>Cost</th><th>Net/h</th></tr></thead><tbody></tbody></table></div>
+      <h3 id="model">How to compare two planes</h3>
+      <p>Set three passengers. On a $3,980 fare the Swallow takes 42 minutes and costs $306, or $5,249 per hour. A Puffin takes 44 minutes and costs $740, or $4,418 per hour. Now try nine passengers. The Swallow drops out and the Puffin earns about $7,282 per hour.</p>
+      <p>Each aircraft name opens its official profile. Cost covers estimated fuel and maintenance for the published direct trip. Net per hour assumes personal ownership and a plain passenger fare. No turnaround, fees, weather, events, tips or awards. The model compares the same trip, regardless of whether that offer appears. Seat count excludes the pilot. A runway match alone doesn’t guarantee a flight plan.</p>
+      <div class="refs"><a href="https://pilots.nimblebit.com/wiki/fleet.html">All official aircraft</a><a href="https://pilots.nimblebit.com/wiki/pay.html">Passenger fares</a><a href="#buy">Buying order</a></div>
+    </article>
+
+    <article id="calculator" data-title="Pay calculator" data-icon="calc" data-group="Tools" class="wide">
+      <h2>Buy or borrow?</h2>
+      <p>Compare the same job in a shared plane and a personally owned one. Start with the logged W10 to KPAE charter, or enter a receipt of your own.</p>
+      <form id="pay" class="panel">
+        <div class="controls">
+          <label>Job pay before split ($)<input name="gross" type="number" min="0" value="1710" required></label>
+          <label>Fuel and upkeep ($)<input name="costs" type="number" min="0" value="50" required></label>
+          <label>Service fees ($)<input name="fees" type="number" min="0" value="90" required></label>
+          <label>Flight minutes<input name="duration" type="number" min="1" value="9" required></label>
+          <label>Ground minutes<input name="idle" type="number" min="0" value="1" required></label>
+          <label>Purchase price ($)<input name="price" type="number" min="0" value="95000" required></label>
+        </div>
+        <div class="choices"><label><input type="checkbox" name="internal">Internal company job</label><button type="reset">Reset example</button></div>
+      </form>
+      <div id="split-result" aria-live="polite"></div>
+      <h3 id="assumptions">What belongs in the calculator?</h3>
+      <p>Use the amount subject to the company split, before service fees and aircraft costs. Exclude awards and stamps. A board estimate already includes estimated running costs. Use the landing breakdown instead.</p>
+      <p>The comparison assumes equal fees, full company coverage of operating costs, and no extra payouts. A negative treasury margin draws on reserves. If those run out, the pilot covers the shortfall. The payback figure ignores resale, assumes repeated access to the shared plane and measures only the extra income from owning it.</p>
+      <div class="refs"><a href="https://pilots.nimblebit.com/wiki/treasury.html">Splits and costs</a><a href="#member">Using a shared plane</a></div>
+    </article>
+
+    <article id="planner" data-title="Base planner" data-icon="map" data-group="Tools" class="wide">
+      <h2>Plan a base and its daily goal</h2>
+      <p>Model a new land network. Count each completed outstation once at its final gate level. Enter the eligible pay shown on the base card to see the next bonus threshold.</p>
+      <form id="base" class="panel">
+        <div class="controls">
+          <label>Airport type<select name="kind"><option>Airstrip</option><option selected>Regional</option><option>Hub</option></select></label>
+          <label>One-gate stations<input name="one" type="number" min="0" max="6" value="1" required></label>
+          <label>Two-gate stations<input name="two" type="number" min="0" max="6" value="0" required></label>
+          <label>Three-gate stations<input name="three" type="number" min="0" max="6" value="0" required></label>
+          <label>Eligible pay today ($)<input name="earned" type="number" min="0" value="100000" required></label>
+          <label>Your part of that pay ($)<input name="mine" type="number" min="0" value="20000" required></label>
+        </div>
+        <div class="choices"><span id="base-limit"></span><button type="reset">Reset example</button></div>
+      </form>
+      <div id="base-result" aria-live="polite"></div>
+      <h3 id="costs">What’s in the budget?</h3>
+      <p>Construction includes the base and every gate needed to reach each station’s final size. It excludes aircraft, existing gate credits and ongoing expenses. Materials require actual flights. The seven-day supply estimate assumes you buy every kilogram at $30 and excludes any starting stock.</p>
+      <p>Daily bonuses use the highest threshold reached by midnight UTC. The treasury calculation caps eligible pay at twice the goal. Beyond that point the tool shows the personal tier only, because the total alone doesn’t tell us which of your own flights were credited below the cap.</p>
+      <div class="refs"><a href="https://pilots.nimblebit.com/wiki/network.html">Network rules</a><a href="https://pilots.nimblebit.com/wiki/bases.html">Base costs</a><a href="#owner">Owner’s guide</a></div>
+    </article>
+
+    <article id="study" data-title="Flight analysis" data-icon="log" data-group="Field notes" class="wide">
+      <h2>24 flights over Puget Sound</h2>
+      <p>What should you pick when the board offers both a sea search and a shorter tour? In this run, the company Swallow earned more per hour on searches. Medical deliveries were useful for short gaps.</p>
+      <h3 id="sample">Pilot earnings by job type</h3>
+      <div id="study-summary"></div>
+      <p>Across all 24 flights, 568 initial clock minutes produced $164,261 in pilot pay. Allowing for roughly 623 minutes between the first departure and last landing brings the hourly figure down from about <strong>$17,352 to $15,820</strong>. The company’s $70,599 share still had to cover fuel and upkeep.</p>
+      <h3 id="sea">Three searches at Port Townsend</h3>
+      <p>Three back-to-back San Juan Islands searches from 0S9 paid the pilot $12,334, $14,203 and $14,042. Together that’s $40,579 in 97 flight-clock minutes, about $25,100 per hour. Roughly 106 minutes elapsed, so the actual pace was closer to $22,969 per hour.</p>
+      <p>The same three jobs sent $17,391 to the company before expenses. The displayed weekly influence moved from $55,710 to $85,740, a gain of $30,030. Those numbers measure different benefits. If you need to hold one field, a profitable round trip can do both jobs.</p>
+      <h3 id="method">How the sample was calculated</h3>
+      <p>One Commercial pilot flew these jobs in a shared Swallow in December 2026. We grouped consecutive completed flights by job type. Each rate divides total pilot job receipts by total initial clock minutes and multiplies by 60. We removed identified one-time awards and two $250 passport stamps. We used job receipts where a balance change included other money.</p>
+      <p>These were selected jobs in a coastal region. Weather, time of day, reputation, destination fees and available offers varied. Several categories have just two examples. Use this as a reason to check local searches first, then measure your own routes.</p>
+      <details><summary>Inspect all 24 anonymized receipts</summary><div id="receipts"></div></details>
+      <div class="refs"><a href="#jobs">Choosing jobs</a><a href="#calculator">Pay calculator</a><a href="https://pilots.nimblebit.com/wiki/landing-pay.html">Reading a receipt</a></div>
+    </article>
+
+    <article id="sources" data-title="Sources & notes" data-icon="book" data-group="Field notes">
+      <h2>Sources & notes</h2>
+      <p>Western Skies Pilot’s Guide is an independent player wiki for NimbleBit’s Pocket Pilots. It covers the rules published through <a href="https://pilots.nimblebit.com/wiki/whats-new.html#b260">build 260</a>, reviewed December 21, 2026.</p>
+      <h3 id="evidence">How to read the recommendations</h3>
+      <p><strong>Game rules.</strong> The <a href="https://pilots.nimblebit.com/wiki/index.html">official wiki</a> is the primary reference. Each chapter links its relevant pages. The <a href="#fleet">explorer</a> uses individual aircraft profiles for every plane sold in the fixed-wing shop, including flying boats. It excludes rotorcraft, lighter-than-air craft, gifts and restorations. Use the <a href="https://pilots.nimblebit.com/wiki/fleet.html">complete fleet list</a> for those.</p>
+      <p><strong>Local observations.</strong> The early game walkthrough draws on a build 255 study and subsequent December flight records. The <a href="#study">anonymized sample</a> preserves job type, minutes, pay and gross company share. Airport ownership, board offers and posted estimates can change.</p>
+      <p><strong>Player experience.</strong> In a <a href="https://www.reddit.com/r/PocketPilots/comments/1yafufl/progression/">Pocket Pilots progression discussion</a>, players suggested coastal searches and borrowing company aircraft. One solo player skipped the first paid single and moved directly to a Puffin. These are useful alternatives when money is tight. One player’s path can’t establish a universal ranking.</p>
+      <p><strong>Our judgment.</strong> The purchase order favors repeatable pilot earnings, short-field access and a company network a small team can keep busy. The trip comparisons hold the contract constant. Change the load or runway and the winner can change.</p>
+      <h3 id="keys">Quick reference</h3>
+      <p><strong>kt</strong> means knots, or nautical miles per hour. <strong>nm</strong> means nautical miles. <strong>t</strong> means metric tonnes, each 1,000 kg. All dollar amounts are in-game funds. UTC is the clock used for resets. See <a href="#licenses">Licenses & ratings</a> for aircraft qualification codes.</p>
+      <p>Artwork is original to this guide, including an AI-generated cover and illustrative aircraft profiles. The silhouettes are for identification by role. Use game specifications for flight planning in Pocket Pilots. This site is unaffiliated with NimbleBit.</p>
+      <div class="refs"><a href="https://github.com/chriscow/western-skies-pilots-guide">Source on GitHub</a><a href="https://pilots.nimblebit.com/wiki/whats-new.html">Game updates</a></div>
+    </article>
+    <footer><span>Western Skies Pilot’s Guide · Independent fan wiki</span><a href="#sources">Sources & notes</a></footer>
+  </main>
+</div>
+<dialog id="search" aria-label="Search the guide">
+  <div class="query"><i data-icon="search"></i><input id="term" aria-label="Search by topic or airplane" placeholder="Search topics or aircraft…" autocomplete="off" type="search"><button id="close-search">Esc</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

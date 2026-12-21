@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 96">
+  <defs>
+    <linearGradient id="skin" x2="0" y2="1">
+      <stop stop-color="#fffef8"/><stop offset=".51" stop-color="#fff8e6"/>
+      <stop offset=".77" stop-color="#e9e5d5"/><stop offset="1" stop-color="#91a7b2"/>
+    </linearGradient>
+    <linearGradient id="canopy" x2=".3" y2="1">
+      <stop stop-color="#74a7b6"/><stop offset=".45" stop-color="#295474"/><stop offset="1" stop-color="#0e2b43"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".2" y2="1">
+      <stop stop-color="#2c86cc"/><stop offset=".57" stop-color="#1557a1"/><stop offset="1" stop-color="#143a70"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#2c4656" stroke-width=".85" stroke-linejoin="round">
+    <!-- Port surface of the V-tail and the far wing -->
+    <path d="M175 41 195 12l14-2-4 33Z" fill="#193d72"/>
+    <path d="m193 16 15-2v3l-18 4Z" fill="#97bdce" stroke="none"/>
+    <path d="m75 53 11-19 26 2 28 18Z" fill="#748e9d"/>
+    <path d="m132 34 4-11h2v12" fill="#415b67"/>
+    <!-- Tapered fuselage -->
+    <path d="M21 47q4-6 17-7l16-1 17-10q6-4 16-4h19q8 0 17 3l19 7q36 4 70 2l11 3-1 6-65 10-48 10Q70 70 36 62q-16-4-15-10Z" fill="url(#skin)"/>
+    <path d="M24 47q8-5 19-5l15-1 10 3-23 1Z" fill="#fff" stroke="none"/>
+    <path d="M32 42 30 56l4 5m20-21-2 13 10 12m71-29 5 15M75 29l-7 12-2 16 4 3h25l3-3 2-30" fill="none" stroke-width=".55" stroke="#809498"/>
+    <path d="M28 50h10l-1.5 4H30Z" fill="#153447" stroke="none"/>
+    <path d="m43 44-1 3m4-3-1 3m4-3-1 3" stroke="#526a76" stroke-width="1"/>
+    <path d="m56 39 19-11-7 12Zm16 1 7-12q10-2 18 0l-1 13Zm28 1 1-13q8-1 16 1l4 11Zm23-10 13 5q4 2 2 4h-13Z" fill="url(#canopy)"/>
+    <path d="M79 39 87 28h5l-7 11Zm22 0 8-10h5l-7 10Z" fill="#98cfe4" stroke="none" opacity=".42"/>
+    <path d="M23 48q57-4 115-5l68-5-9 5C130 55 80 46 23 52Z" fill="#246cc0" stroke="none"/>
+    <path d="M48 53c48-5 66 5 157-10L101 59Z" fill="#143b71" stroke="none"/>
+    <path d="M48 57c47 1 63 12 129-7L98 63Z" fill="#44a3cf" stroke="none"/>
+    <path d="M45 63h8l-2 3-7-1Z" fill="#345064"/>
+    <path d="M88 44h5" stroke-linecap="round" stroke-width="1.2"/>
+    <!-- Starboard stabilizer -->
+    <path d="M164 48q16-3 29-11l25-16 13-1-10 25-28 4Z" fill="url(#blue)"/>
+    <path d="m207 29 21-4-2 4-29 6Zm-15 10 33-8-1 2Z" fill="#fff7e3" stroke="none"/>
+    <path d="m226 21-12 23m-14 1 19-1" stroke="#163c65" stroke-width=".7"/>
+    <path d="m221 43 9 1-11 2Z" fill="#c0cfd1"/>
+    <!-- Laminar wing with wingtip paint -->
+    <path d="M63 57q4-3 13-3l51 3 15 7 16 10q-17 5-45 0l-45-12Z" fill="url(#skin)"/>
+    <path d="m72 61 64 10 19 2-41-1Z" fill="#8398a2" stroke="none"/>
+    <path d="m94 57 29 2 20 12m-12-6 10-2" stroke="#7f979d" fill="none" stroke-width=".65"/>
+    <path d="M101 72q22 2 42-1l14 3q-20 5-44 0Z" fill="url(#blue)" stroke="none"/>
+    <path d="M81 66q6-1 10 0l5 2h-5Z" fill="#47637a"/>
+  </g>
+  <ellipse cx="17" cy="50" rx="4.5" ry="31" fill="#455e74" opacity=".13"/>
+  <path d="M17 49q-5-20 0-30 2 10 1 30Zm0 2q5 20 0 30-2-10-1-30Z" fill="#183449"/>
+  <path d="M16 23h2m-2 54h2" stroke="#f6b548" stroke-width="3"/>
+  <path d="M23 45v11q-11-1-15-6 5-5 15-5Z" fill="url(#blue)" stroke="#2c4656" stroke-width=".85"/>
+  <path d="m11 50 11-4v2Z" fill="#a1d8eb"/>
+  <circle cx="230" cy="20" r="1.2" fill="#ef543c"/>
+</svg>

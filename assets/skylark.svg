@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 96">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#fffef5"/><stop offset=".52" stop-color="#fff7e2"/>
+      <stop offset=".8" stop-color="#ece5d2"/><stop offset="1" stop-color="#94aab2"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".36" y2="1">
+      <stop stop-color="#54849c"/><stop offset=".54" stop-color="#20445d"/><stop offset="1" stop-color="#102e44"/>
+    </linearGradient>
+    <linearGradient id="paint" x2=".19" y2="1">
+      <stop stop-color="#ff9641"/><stop offset=".58" stop-color="#ef6323"/><stop offset="1" stop-color="#bd4115"/>
+    </linearGradient>
+    <g id="wheel">
+      <circle r="5.4" fill="#162f43"/>
+      <circle r="2.15" fill="#879aa3"/>
+      <circle r=".9" fill="#263e52"/>
+    </g>
+  </defs>
+  <g stroke="#304958" stroke-linejoin="round" stroke-width=".85">
+    <!-- Fixed tricycle undercarriage -->
+    <path d="M80 57 73 75h3l13-17Z" fill="#697f89"/>
+    <use href="#wheel" x="72" y="75"/>
+    <path d="M42 54 38 77h3l6-23Z" fill="#afbdba"/>
+    <path d="M37 68h6m-7 7 4 4h4" fill="none" stroke-width="1.8"/>
+    <use href="#wheel" x="40" y="78"/>
+    <!-- Fin and stabilizer, far side -->
+    <path d="m153 36 22-6 25-21c3-2 9-2 16-1l7 35-40 1Z" fill="url(#paint)"/>
+    <path d="m191 17 26-5 1 3-33 7Zm-11 9 38-9v1l-42 11Z" fill="#fff7da" stroke="none"/>
+    <path d="m210 9 3 24" fill="none" stroke="#a04220" stroke-width=".65"/>
+    <path d="M179 37 211 32l19 1-13 5Z" fill="#8198a3"/>
+    <!-- Engine cover and fuselage -->
+    <path d="M20 41Q24 36 51 35L70 24l38 1q8 0 30 8l77 2q11 .4 13 6-2 5-12 6L105 60q-24 3-52-1L33 56q-11-2-13-7Z" fill="url(#shell)"/>
+    <path d="m32 37 1 18m15-19 5 22m11-17 2 16q0 2 3 2l22 1q3-1 3-5V29" fill="none" stroke-width=".55" stroke="#7f9292"/>
+    <path fill="url(#glass)" d="m53 36 18-11h5l-9 13-14 .2Zm20 1 6-10 13 1v11H72Zm23-9 15 1q4 0 8 4l4 6H96Zm24 3 15 5 4 3h-12Z"/>
+    <path d="m78 36 6-9h5l-7 10Zm20-1 5-6h7l-9 6Z" stroke="none" fill="#b6dceb" opacity=".42"/>
+    <path d="M24 42c64 .5 126 1 196-5l-9 4C153 49 84 52 24 46Z" fill="#f26623" stroke="none"/>
+    <path d="M36 49c56 5 109-1 162-6L95 55Z" fill="#17374d" stroke="none"/>
+    <path d="M27 49h12l-4 3h-7Z" stroke="none" fill="#233e50"/>
+    <path d="M48 42H27l3-3Z" fill="#ffb061" stroke="none"/>
+    <path d="m84 41 6 .1" stroke-width="1.2"/>
+    <path d="m37 55-2 6 5 1 2-6Z" fill="#334c5d"/>
+    <!-- Tailplane, steps, landing strut and fairing -->
+    <path d="m186 42 22-1 21 4-7 2-28-1Z" fill="url(#shell)"/>
+    <path d="m205 44 19 2" stroke="#8fa2a9" stroke-width=".7"/>
+    <path d="M84 60 94 80l4-1-6-19Z" fill="url(#shell)"/>
+    <use href="#wheel" x="95" y="82"/>
+    <path d="M87 82q0-6 8-6 10 1 17 6Z" fill="url(#paint)"/>
+    <path d="m90 79 14 1-10-3Z" fill="#ffcc89" stroke="none"/>
+    <path d="M70 31 94 60h4L74 30Z" fill="#eee5ce"/>
+    <!-- Wing root and foreground wing -->
+    <path d="m65 25-5-4q-2-3 4-3l43 1 11 6Z" fill="#8b9fa6"/>
+    <path d="M64 26q0-4 10-4l46 2 21 5-43 1q-28 0-34-4Z" fill="url(#shell)"/>
+    <path d="m65 26 6-3 16 1-11 5Z" fill="#ee6220" stroke="none"/>
+    <path d="m108 26 21 1M96 30l3 4m8-4 3 4" fill="none" stroke-width=".7"/>
+    <path d="M104 21 101 13h2l5 9" fill="#405766"/>
+  </g>
+  <!-- Propeller disc and spinner -->
+  <ellipse cx="16" cy="45" rx="4.4" ry="29.5" fill="#596678" opacity=".13"/>
+  <path d="M16 44q-5-20 0-29 2 11 1 29Zm0 2q5 20 0 29-2-11-1-29Z" fill="#19354b"/>
+  <path d="M15 19h2m-2 52h2" stroke="#ff942f" stroke-width="3"/>
+  <path d="M21 40v10q-8 0-13-5 5-5 13-5Z" fill="url(#paint)" stroke="#374e5a" stroke-width=".85"/>
+  <path d="m11 44 8-3v2Z" fill="#ffcf8d"/>
+  <circle cx="214" cy="8" r="1.2" fill="#e94028"/>
+</svg>
