@@ -9,7 +9,8 @@ One of our pilots earned $1,646 for flying mail from Snohomish to Port Townsend.
 - [Flying over Puget Sound](https://chriscow.github.io/western-skies-pilots-guide/#study) shows what the pilot kept and what went to the company on 24 jobs. Try the [pay calculator](https://chriscow.github.io/western-skies-pilots-guide/#calculator) with a receipt of your own.
 - [Western Sky’s buying order](https://chriscow.github.io/western-skies-pilots-guide/#buy) explains why we’d keep the Swallow on coastal searches, buy a Puffin for the first gate and wait on a Merlin until pilots start missing work. If you’re spending your own cash, see [Buying your own plane](https://chriscow.github.io/western-skies-pilots-guide/#personal).
 - [The aircraft explorer](https://chriscow.github.io/western-skies-pilots-guide/#fleet) compares what Western Sky and its pilots would keep on a charter. Pick a local airport or enter the length of the shorter runway on your route.
-- [Planning a base](https://chriscow.github.io/western-skies-pilots-guide/#owner) walks through the first gate and the daily bonus. The [base planner](https://chriscow.github.io/western-skies-pilots-guide/#planner) shows how another gate changes the target for the whole crew.
+- [Bases and outstations](https://chriscow.github.io/western-skies-pilots-guide/#outstations) maps our proposed expansion from Paine Field. We’d start with Port Townsend, then add Whidbey Air Park, Snohomish and Decatur Shores as the crew can support them. Pick a stage on the chart to see what it costs.
+- [Running Paine Field](https://chriscow.github.io/western-skies-pilots-guide/#owner) covers construction, supplies and the featured charter. The [base planner](https://chriscow.github.io/western-skies-pilots-guide/#planner) compares today’s bonus with what the same work would earn after we added an outstation.
 
 If you’re still flying the free Skylark, [start with Private Pilot](https://chriscow.github.io/western-skies-pilots-guide/#start).
 
@@ -23,6 +24,8 @@ Before changing a price or rule, check [NimbleBit’s release notes](https://pil
 
 The airport selector and runway comparison read the linked records in the `fields` table in `index.html`. Keep the airport codes consistent with the receipts and check the published lengths against the game before relying on a close fit. The runway count only tests length at both ends. It cannot predict which jobs will appear on another plane’s board.
 
-The 24 anonymized observations in `study.js` are a historical sample. Keep new samples separate so readers can still reproduce the original comparison. Leave account details, private flight logs and company invitation codes out of the repository.
+The 24 anonymized observations in `study.js` are part of the 60 flights with recorded results summarized in [How we chose the four](https://chriscow.github.io/western-skies-pilots-guide/#station-evidence). Keep new samples separate so readers can still reproduce the original comparison. Leave account details, private flight logs and company invitation codes out of the repository.
+
+The route chart uses approximate straight-line distances between published airport coordinates. Its numbered routes and buttons share the same order in `index.html`. The preview and planner use the same network costs in `calculators.js`. Paine Field is an existing Regional base, so the starting budget covers gates alone. Clear the ownership checkbox to include a new base.
 
 This independent fan guide is unaffiliated with NimbleBit. The cover is an original AI-generated illustration. DM Sans and Barlow Condensed are bundled with their SIL Open Font Licenses in `assets/`.

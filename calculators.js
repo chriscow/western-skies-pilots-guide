@@ -75,31 +75,47 @@
     { threshold: 200, treasury: 100, pilot: 50 }
   ];
 
+  function network(one, two, three) {
+    const stations = one + two + three;
+    // Include the earlier gates at every station that has reached a higher level.
+    return {
+      stations,
+      gates: stations * 150000 + (two + three) * 600000 + three * 2000000,
+      tonnes: stations * 4 + (two + three) * 8 + three * 15,
+      daily: (1 + stations) * 40,
+      goal: stations ? 60000 + one * 20000 + two * 50000 + three * 100000 : 0
+    };
+  }
+
+  function settlement(goal, earned) {
+    const tier = tiers.filter(tier => earned >= goal * tier.threshold / 100).at(-1);
+    return {
+      tier,
+      company: Math.min(earned, goal * 2) * (tier?.treasury ?? 0) / 100
+    };
+  }
+
   function base({ one, two, three, earned, mine }, fields) {
     const site = sites[fields.kind.value];
-    const stations = one + two + three;
+    const { stations, gates, tonnes, daily, goal } = network(one, two, three);
     document.getElementById("base-limit").textContent =
       `${count(site.reach)} nm reach · ${site.limit} outstations maximum`;
     if (stations > site.limit) {
       return `<p class="note">This plan has ${stations} outstations, but the base can support only ${site.limit}. Reduce the total to ${site.limit} or fewer${site.limit < 6 ? " or choose a larger base" : ""}.</p>`;
     }
-    // Count earlier gates at every station that has reached a higher level.
-    const gates = stations * 150000 + (two + three) * 600000 + three * 2000000;
-    const tonnes = stations * 4 + (two + three) * 8 + three * 15;
-    const daily = (1 + stations) * 40;
+    const built = fields.built.checked;
+    const price = built ? "The base is already paid for." : `The base costs ${money(site.cost)} and the gates add ${money(gates)}.`;
     const budget = metrics([
-      ["Construction", money(site.cost + gates)], ["Gate materials", `${tonnes} t`],
+      [built ? "All gates" : "Base and gates", money((built ? 0 : site.cost) + gates)], ["Gate materials", `${tonnes} t`],
       ["Weekly supply cost", money(daily * 7 * 30)]
-    ]) + `<p>The base costs ${money(site.cost)}${gates ? ` and the gates add ${money(gates)}` : ""}. To keep the base open, plan on ${daily} kg of supplies a day, or ${count(daily * 7)} kg a week.</p>`;
+    ]) + `<p>${price} To keep the base open, plan on ${daily} kg of supplies a day, or ${count(daily * 7)} kg a week.</p>`;
     if (!stations) {
       return budget + '<p class="note">Finish the first gate at an outstation to unlock a daily goal. Until then, the crew can fly base jobs but can’t earn a daily bonus.</p>';
     }
 
-    const goal = 60000 + one * 20000 + two * 50000 + three * 100000;
     const target = tier => goal * tier.threshold / 100;
     const next = tiers.find(tier => earned < target(tier));
-    const tier = tiers.filter(tier => earned >= target(tier)).at(-1);
-    const company = Math.min(earned, goal * 2) * (tier?.treasury ?? 0) / 100;
+    const { tier, company } = settlement(goal, earned);
     const nextStep = next
       ? `Earn another <strong>${money(target(next) - earned)}</strong> on qualifying jobs before midnight UTC to reach ${next.threshold}% of the goal (${money(target(next))}). That would bring Western Sky’s bonus to ${money(target(next) * next.treasury / 100)} and give each pilot an extra ${next.pilot}% of their qualifying pay.`
       : "You’ve reached twice the goal. Further jobs here won’t increase the bonus, so check whether another base needs help before midnight.";
@@ -107,12 +123,46 @@
     const personal = overCap && mine > 0 ? "50% rate" : money(mine * (tier?.pilot ?? 0) / 100);
     const warning = mine > earned ? "Your pay can’t exceed the base total. Check that the total includes your flights."
       : overCap && mine > 0 ? "Only pay up to twice the goal counts. Check your bonus in the game after midnight UTC to see how much of your flying qualified." : "";
+    let comparison = `<p>This base has room for ${site.limit} outstations and all the slots are taken in this plan.</p>`;
+    if (stations < site.limit) {
+      const expanded = network(one + 1, two, three);
+      const after = settlement(expanded.goal, earned);
+      const difference = after.company - company;
+      const change = difference === 0 ? "the same as before" :
+        `${money(Math.abs(difference))} ${difference < 0 ? "less" : "more"} than before`;
+      comparison = `<p id="next-station"><strong>What if we add one more outstation?</strong> Opening one gate there would raise the daily goal to ${money(expanded.goal)}. At the same ${money(earned)} in qualifying pay, Western Sky would earn a bonus of <strong>${money(after.company)}</strong>, ${change}. The pilot bonus rate would be ${after.tier?.pilot ?? 0}%. We’d also need another 40 kg of supplies a day, or $1,200 if we buy them.</p>`;
+    }
     return budget + metrics([
       ["Daily goal", money(goal)], [`Company bonus (${tier?.treasury ?? 0}%)`, money(company)],
       [overCap ? "Your bonus" : `Your bonus (${tier?.pilot ?? 0}%)`, mine > earned ? "Check pay" : personal]
-    ]) + (warning ? `<p>${warning}</p>` : "") + `<p class="note">${nextStep}</p>`;
+    ]) + (warning ? `<p>${warning}</p>` : "") + `<p class="note">${nextStep}</p>` + comparison;
   }
 
   connect("pay", "split-result", pay);
   connect("base", "base-result", base);
+
+  const stages = document.querySelectorAll(".stages button");
+  const legs = document.querySelectorAll("#station-chart .leg");
+  const totals = document.getElementById("stage-totals");
+  const baseForm = document.getElementById("base");
+  function preview(step) {
+    for (const button of stages) button.setAttribute("aria-pressed", String(+button.dataset.step === step));
+    for (const leg of legs) leg.classList.toggle("included", +leg.dataset.leg <= step);
+    const { gates, tonnes, daily, goal } = network(step, 0, 0);
+    totals.innerHTML = metrics([
+      ["Gates before credit", money(gates)], ["Materials", `${tonnes} t`],
+      ["Daily goal", money(goal)], ["Daily supplies", `${daily} kg`]
+    ]) + `<a class="more" href="#planner">Plan for ${step} ${step === 1 ? "outstation" : "outstations"} →</a>`;
+    totals.querySelector("a").onclick = () => {
+      const fields = baseForm.elements;
+      fields.built.checked = true;
+      fields.kind.value = "Regional";
+      fields.one.value = step;
+      fields.two.value = fields.three.value = 0;
+      baseForm.dispatchEvent(new Event("input"));
+    };
+  }
+  for (const button of stages) button.onclick = () => preview(+button.dataset.step);
+  document.querySelector(".preview-help").hidden = false;
+  preview(1);
 })();

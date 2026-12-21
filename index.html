@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Western Skies Pilot’s Guide · Pocket Pilots</title>
-<meta name="description" content="A Pocket Pilots strategy guide for Western Sky pilots. Choose your next job, share aircraft, hold airports and plan a base around Puget Sound.">
+<meta name="description" content="A Pocket Pilots strategy guide for Western Sky pilots. Choose a job, share aircraft and plan four outstations for our Paine Field base.">
 <meta name="theme-color" content="#102f43">
 <meta property="og:title" content="Western Skies Pilot’s Guide">
 <meta property="og:description" content="A Pocket Pilots strategy guide for Western Sky pilots.">
 <meta property="og:image" content="https://chriscow.github.io/western-skies-pilots-guide/assets/sound.png">
 <link rel="icon" href="assets/wings.svg">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script defer src="fleet.js?v=2"></script>
 <script defer src="study.js?v=2"></script>
-<script defer src="guide.js?v=2"></script>
-<script defer src="calculators.js"></script>
+<script defer src="guide.js?v=3"></script>
+<script defer src="calculators.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to guide</a>
@@ -43,7 +43,7 @@
       </div>
       <section class="path">
         <div class="row"><h2>What should Western Sky buy next?</h2><a class="more" href="#buy">Company buying guide <i data-icon="arrow"></i></a></div>
-        <p>Keep the Swallow on coastal searches. Once we’ve set aside the money for Paine Field, our first choice is a Puffin.</p>
+        <p>With Paine Field open, we’d build our <a href="#outstations">first gate at Port Townsend</a>. A Puffin can haul the materials while the Swallow flies coastal searches.</p>
         <div class="planes">
           <a href="#swallow"><span><b>Keep</b><abbr title="Private Pilot">PPL</abbr></span><img src="assets/swallow.svg" alt=""><strong>Swallow</strong><em>Already in our fleet</em></a>
           <a href="#puffin"><span><b>01</b><abbr title="Multi-Engine">ME</abbr></span><img src="assets/puffin.svg" alt=""><strong>Puffin</strong><em>$220,000 · First gate</em></a>
@@ -56,7 +56,7 @@
         <div class="entries">
           <a href="#jobs"><i data-icon="chart"></i><div><strong>Earn more per hour</strong><span>Choose between a quick medical delivery and a longer tour when you have half an hour.</span></div></a>
           <a href="#start"><i data-icon="badge"></i><div><strong>Working toward Private Pilot?</strong><span>See how one tour and a nine-minute charter got our pilot into a company Swallow.</span></div></a>
-          <a href="#owner"><i data-icon="hangar"></i><div><strong>Plan a company base</strong><span>Find out what it costs to open a base and how to earn the daily bonus.</span></div></a>
+          <a href="#outstations"><i data-icon="network"></i><div><strong>Expand from Paine Field</strong><span>See which four outstations we’d build, where to pick up materials and when to wait.</span></div></a>
           <a href="#airports"><i data-icon="flag"></i><div><strong>Win and hold airports</strong><span>Choose where to land when another company is closing in on one of our airports.</span></div></a>
         </div>
       </section>
@@ -67,9 +67,9 @@
       <h2>Where should we fly next?</h2>
       <p>Before you take the top job on the board, open Company and see where a delivery would help Western Sky most. A short mail run from Snohomish to Port Townsend once won us the airport. The pilot earned just $1,646 from the job, but that landing let Western Sky <a href="#defense">collect fees on other pilots’ trips</a>.</p>
       <h3 id="choose">Choosing between two good jobs</h3>
-      <p>Start with Today’s focus in Company. If a base is listed, see how close we are to its <a href="#tiers">daily goal</a>. One more delivery before midnight UTC can raise the bonus for everyone who helped, including you. Look for jobs marked with that goal on the board, even when you’re flying your own plane.</p>
+      <p>Open Company → Bases and check Paine Field (KPAE). While we’re building an <a href="#outstations">outstation</a>, look for materials tagged WSK going to that field. Once the first gate opens, look for jobs marked with Paine Field’s <a href="#tiers">daily goal</a>, even when you’re flying your own plane. One more delivery before midnight UTC can raise the bonus for everyone who helped, including you.</p>
       <p>A close race in Company → Airports is a good reason to take a delivery to the field we want to hold. Once you’re there, a tour or search brings you back to the same airport and earns more <a href="#influence">influence</a>, the score that decides who holds the field. Check the standings again after landing. A teammate may have beaten you there.</p>
-      <p>When we’re saving for a base or another plane, a well-paid job in a shared aircraft with low running costs helps most. Every dollar we save on fuel and upkeep leaves another dollar in the treasury. You’ll earn money toward your next checkride at the same time.</p>
+      <p>When we’re saving for a gate or another plane, a well-paid job in a shared aircraft with low running costs helps most. Every dollar we save on fuel and upkeep leaves another dollar in the treasury. You’ll earn money toward your next checkride at the same time.</p>
       <div class="note">Suppose you’re at Paine Field. A Snoqualmie Falls tour earns influence here when you return, while a delivery to Whidbey Air Park earns it at Whidbey. If neither airport needs attention, choose the job that leaves you with <a href="#jobs">more money when you get back</a>.</div>
       <h3 id="request">Finding a plane and handing it off</h3>
       <p>In Company → Fleet, check where the plane is, who has it and which license you need. If a Swallow is available at a nearby field, try to get paid to go there. After landing, open Hangar and choose Switch to. When the trip would take most of your session, you can also spend one personal jump to go straight to an available plane.</p>
@@ -126,22 +126,97 @@
       <div class="refs"><a href="https://pilots.nimblebit.com/wiki/influence.html">Influence and fees</a><a href="https://pilots.nimblebit.com/wiki/levels.html">Airport levels</a><a href="https://pilots.nimblebit.com/wiki/alliances.html">Alliances</a><a href="https://pilots.nimblebit.com/wiki/contracts.html">Sponsorship</a><a href="https://pilots.nimblebit.com/wiki/events.html">Events</a></div>
     </article>
 
+    <article id="outstations" data-title="Bases &amp; outstations" data-icon="network" data-group="Company guide">
+      <h2>Which outstations should we build?</h2>
+      <p>Open our first outstation at <strong>Port Townsend (0S9)</strong>. We often flew searches from there, yet none of our 60 recorded flights linked it directly to Paine Field. One gate gives us regular jobs across the Sound and a paid way home.</p>
+      <div class="network-plan">
+        <svg id="station-chart" viewBox="0 0 360 325" role="img" aria-label="Paine Field and four proposed routes. Port Townsend is west, Whidbey is northwest, Snohomish is east and Decatur Shores is farther to the northwest.">
+          <defs>
+            <pattern id="grid" width="30" height="30" x="13" y="21" patternUnits="userSpaceOnUse">
+              <path d="M30 0H0V30" stroke="#b2d6dc" stroke-width=".65" opacity=".22"/>
+            </pattern>
+          </defs>
+          <rect width="360" height="325" fill="url(#grid)"/>
+          <g stroke="#a1cbcf" stroke-width=".8" opacity=".35">
+            <circle cx="223" cy="261" r="60"/><circle cx="223" cy="261" r="120"/><circle cx="223" cy="261" r="180"/><circle cx="223" cy="261" r="240"/>
+          </g>
+          <g class="leg" data-leg="4"><path d="M223 261L96 48"/><circle cx="96" cy="48" r="12"/><text x="96" y="53">4</text><text x="140" y="54">WN07</text></g>
+          <g class="leg" data-leg="3"><path d="M223 261L266 262"/><circle cx="266" cy="262" r="12"/><text x="266" y="267">3</text><text x="301" y="268">S43</text></g>
+          <g class="leg" data-leg="2"><path d="M223 261L186 221"/><circle cx="186" cy="221" r="12"/><text x="186" y="226">2</text><text x="146" y="209">W10</text></g>
+          <g class="leg" data-leg="1"><path d="M223 261L96 208"/><circle cx="96" cy="208" r="12"/><text x="96" y="213">1</text><text x="95" y="242">0S9</text></g>
+          <g class="home-pin">
+            <circle cx="223" cy="261" r="15" fill="#ffcc86"/><path d="M215 267V258L223 253L231 258V267H215ZM219 267V260H227V267" stroke="#14384b"/>
+            <text x="223" y="297">KPAE</text>
+          </g>
+          <g class="chart-key">
+            <text x="318" y="34">N</text><path d="M318 41L312 60L318 56L324 60Z" fill="currentColor"/>
+            <path d="M25 282V288H85V282M55 285V288" stroke="currentColor"/><text x="55" y="307">10 nm</text>
+          </g>
+        </svg>
+        <div class="stages">
+          <strong>One gate at each outstation</strong>
+          <span class="preview-help" hidden>Choose a step to see the totals through that airport.</span>
+          <div role="group" aria-label="Preview each stage of construction">
+            <button type="button" data-step="1" aria-pressed="true"><b>1</b><span>Port Townsend<small>0S9 · 23.0 nm</small></span></button>
+            <button type="button" data-step="2" aria-pressed="false"><b>2</b><span>Whidbey Air Park<small>W10 · 9.1 nm</small></span></button>
+            <button type="button" data-step="3" aria-pressed="false"><b>3</b><span>Snohomish<small>S43 · 7.2 nm</small></span></button>
+            <button type="button" data-step="4" aria-pressed="false"><b>4</b><span>Decatur Shores<small>WN07 · 41.5 nm</small></span></button>
+          </div>
+        </div>
+        <div id="stage-totals" aria-live="polite"></div>
+      </div>
+      <p>Paine Field (KPAE) is a <strong>Regional</strong> base. We can link it to four airports within 600 nautical miles (nm). Each outstation costs $150,000 before gate credit and takes four tonnes of materials. Start with one, then check whether our pilots can reach the <a href="#expansion">higher daily goals</a> before filling the other slots.</p>
+      <p class="hint">The chart shows approximate distances from KPAE using <a href="#station-evidence">published airport coordinates</a>. To check any base, use Map → Find and tap the airport to read its type. Tap the base to see the reach ring, then use the ruler to check a route. <a href="#base-cost">Compare base types</a>.</p>
+      <h3 id="port-townsend">1. Port Townsend (0S9)</h3>
+      <p>Port Townsend figured in 19 of our 60 flights with recorded results. On nine of those trips, our pilot took off and landed right back at 0S9. In the <a href="#sample">24 flights we studied in detail</a>, five searches and a tour here earned Western Sky <strong>$31,785</strong> before expenses. With one gate, 0S9 gets a network job each half hour plus a job home to KPAE. That makes it easier to get the plane back to the next crew after a search.</p>
+      <p>At 0S9, a Captain or higher can choose <strong>Company → Bases → Outstation here</strong> and select KPAE if prompted. Check Paine Field’s board for WSK materials. At about 23 nm, the two fields are far enough apart for construction work. A <a href="#puffin">Puffin</a> can deliver the four tonnes in as few as three trips. A Swallow needs at least 20.</p>
+      <div class="note"><strong>Once the gate opens, give each flight a purpose.</strong> Fly the featured charter out of Paine Field to help reach the $80,000 daily goal. If a rival is closing in at Port Townsend, take a local search before heading home. The search can earn full <a href="#influence">airport influence</a> but adds nothing to the base goal. A network job pays 15% extra and earns half the usual influence. Building the gate alone won’t win the airport.</div>
+      <h3 id="whidbey">2. Whidbey Air Park (W10)</h3>
+      <p>Whidbey is the one we’d move to first if most of us fly in short sessions. We flew between KPAE and W10 four times, twice each way, with about nine minutes on the clock each time. On two other trips, our pilot flew from Port Townsend to Whidbey in 11 and 13 minutes.</p>
+      <p>With both outstations open, try <strong>KPAE → 0S9 → W10 → KPAE</strong>. All three legs can count toward the same $100,000 goal when they appear as network jobs. Paine Field also goes from two network offers to three every half hour. Check the board at each stop before counting on a particular flight.</p>
+      <p>Look for gate materials at <strong>0S9</strong>, about 15 nm from W10. A supplier must be 10–300 nm from the construction site. Paine Field is probably too close to supply Whidbey, but the two can still be on the same network. Check for the short-field bonus on arrivals, too. Whidbey’s <a href="#runways">published runway</a> is 2,470 feet, below the game’s 2,600-foot cutoff for an extra 10%.</p>
+      <h3 id="snohomish">3. Snohomish (S43)</h3>
+      <p>We flew three jobs between Whidbey and Snohomish and two between Snohomish and Port Townsend, including the mail run that <a href="#member">won us 0S9</a>. A pilot at Harvey Field can also look for searches near Mount Baker or the San Juan Islands. Paine Field is only 7.2 nm away, too close for construction supplies. Check W10 about 15 nm away, or 0S9 about 30 nm away.</p>
+      <p>Snohomish can wait if the two existing stations keep everyone busy. At three stations the daily goal rises to $120,000, yet Paine Field still gets three network offers per half hour. We’d spend the money when pilots at S43 regularly need a paying route back into the network.</p>
+      <h3 id="decatur">4. Decatur Shores (WN07)</h3>
+      <p>Decatur Shores gives us a longer run into the San Juans. On one visit, a Mount Olympus search and three tours earned Western Sky $12,330 before expenses. We also flew mail in from Whidbey and a medical delivery out to Snohomish. Look for gate materials at KPAE or 0S9.</p>
+      <p>We’d move WN07 ahead of S43 if the crew is regularly flying up to contest the island. Otherwise the longer trip takes more of a pilot’s session, and we flew here less often. The fourth outstation brings Paine Field up to four network offers each half hour. Use our last slot when we can support a $140,000 goal and 200 kg of supplies each day.</p>
+      <h3 id="expansion">When is the next gate worth it?</h3>
+      <p>Keep one gate per station while our biggest regular load fits a Puffin. A second gate at Port Townsend costs <strong>$600,000</strong> and eight tonnes of materials. That’s the price of four first gates. When Port Townsend gets the <a href="#tiers">featured run</a>, we’d need to carry 100–150 passengers instead of 30–40. That takes six to eight Puffin loads instead of two or three, putting the 50% completion bonus at risk.</p>
+      <p>Before adding Whidbey, write down a week of qualifying pay from Paine Field’s card. A crew earning $120,000 a day at one station clears 150% of goal and gets a $90,000 treasury bonus. With two stations, that same flying earns $60,000. The pilot bonus drops from 35% to 25%, and we need another 40 kg of supplies a day.</p>
+      <p>In that example, we’d want the new routes to bring us to <strong>$150,000 a day</strong>. That would restore the 150% tier and pay the treasury $112,500. If we could earn that much at Port Townsend alone, we’d collect the same bonus and save the cost of the new gate. Try a typical day in the <a href="#planner">base planner</a> before committing.</p>
+      <h3 id="next-base">Where would a second base go?</h3>
+      <p>Keep one base for now. We’d scout <strong>Port Angeles (KNOW)</strong> with <strong>Sequim (W28)</strong> as its first outstation if another group of pilots starts flying the Olympic Peninsula regularly. Our pilot flew two searches at Port Angeles, took a seven-minute charter to Sequim and flew two more searches there. That’s a promising afternoon, but we’d want a crew that could cover a separate $80,000 goal without costing Paine Field its bonus.</p>
+      <p>Leave KNOW available while we decide. We’d have to close our own outstation there before opening a base, recovering only half the gate cost as credit. Flights connecting two bases pay extra but count toward neither goal. For now, keep flying ordinary charters at Sea-Tac and deliveries at Oak Harbor. One large group at Sea-Tac and a few short freight trips at Oak Harbor give us less reason to spend a slot there.</p>
+      <h3 id="station-evidence">How we chose the four</h3>
+      <p>We counted 60 flights by one pilot over December 20–21, including the <a href="#study">24 Swallow receipts</a>. We left out a final search whose landing card we missed. A flight counts once at each airport it touches, even if it returns to the same field.</p>
+      <table class="loops"><thead><tr><th>Airport</th><th>Flights in or out</th><th>Of those, round trips</th><th>Direct trips with KPAE</th></tr></thead><tbody>
+        <tr><td><a href="https://airnav.com/airport/0S9">0S9</a></td><td>19</td><td>9</td><td>0</td></tr>
+        <tr><td><a href="https://airnav.com/airport/W10">W10</a></td><td>16</td><td>4</td><td>4</td></tr>
+        <tr><td><a href="https://www.airnav.com/airport/S43">S43</a></td><td>15</td><td>6</td><td>0</td></tr>
+        <tr><td><a href="https://www.airnav.com/airport/WN07">WN07</a></td><td>10</td><td>6</td><td>0</td></tr>
+      </tbody></table>
+      <p>The log records jobs our pilot chose. It can tell us where we liked to fly, but it can’t tell us how often a route appeared or what a new network will earn. Compare actual goal credit per hour, including time waiting for a return, once the first gate opens. Use <a href="#govern">the ledger</a> to check what we kept after expenses.</p>
+      <p>The airport codes above link to the coordinates we used for straight-line distances from <a href="https://www.airnav.com/airport/KPAE">Paine Field</a>. Check the game’s ruler and WSK job tags before sending a plane to pick up materials.</p>
+      <div class="refs"><a href="#planner">Base planner</a><a href="#buy">Aircraft buying order</a><a href="https://pilots.nimblebit.com/wiki/network.html">Network jobs and gates</a><a href="https://pilots.nimblebit.com/wiki/bases.html">Base limits and supplies</a><a href="https://pilots.nimblebit.com/wiki/map.html">Airport cards</a><a href="https://pilots.nimblebit.com/wiki/pay.html">Short fields</a><a href="https://pilots.nimblebit.com/wiki/influence.html">Influence</a></div>
+    </article>
+
     <article id="owner" data-title="Running a company" data-icon="hangar" data-group="Company guide">
-      <h2>Planning Western Sky’s next base</h2>
+      <h2>Running our base at Paine Field</h2>
       <p>Suppose Western Sky pilots can earn $100,000 toward daily goals today. If we concentrate that work at one base with an $80,000 goal, the treasury earns a $50,000 bonus. Split it evenly between two identical bases and both finish short. That’s why we’d get one base paying regularly before opening a second.</p>
       <h3 id="found">When to spend the treasury on a plane</h3>
-      <p>We’d keep saving for Paine Field while the Swallow works the coast. The <a href="#buy">company buying order</a> puts a Puffin first once we have a Multi-Engine pilot and a gate to build or larger groups to carry. Check Company → Fleet before approving a request. Someone else may already have bought the plane.</p>
+      <p>Set aside $150,000 for <a href="#port-townsend">Port Townsend’s first gate</a>, less any gate credit. The <a href="#buy">company buying order</a> puts a Puffin first once we have a Multi-Engine pilot and a gate to build or larger groups to carry. Check Company → Fleet before approving a request. Someone else may already have bought the plane.</p>
       <p>If two pilots keep asking for the Swallow, try arranging a handoff at Port Townsend or Snohomish. When one signs off where the other starts, a single plane can stay busy all day. If they keep missing good searches because both want to fly at once, we’d price a <a href="#merlin">second search plane</a>.</p>
-      <h3 id="base-cost">Budgeting for the first base</h3>
+      <h3 id="base-cost">How many outstations can we build?</h3>
       <p>A base gives your pilots company jobs at one airport. An <strong>outstation</strong> is another airport you connect to that base. When you finish building the first gate there, your pilots can carry loads between the two, and the base gets a daily earnings goal.</p>
-      <p>Pick two airports your crew already flies between and check their cards. The base airport’s type determines how far its network can reach and how many outstations it can support. Start with the least expensive type that covers the route and has enough runway for your planes.</p>
+      <p>Open Map → Find, enter KPAE and tap the airport. The type on its card, <strong>Regional</strong>, gives us four outstations within 600 nm of Paine Field. An airport’s level can improve as it gets busier, but its type and outstation limit stay the same.</p>
       <table><thead><tr><th>Type</th><th>Base</th><th>Reach</th><th>Stations</th><th>With first gate</th></tr></thead><tbody>
       <tr><td>Airstrip</td><td>$150k</td><td>220 nm</td><td>2</td><td>$300k</td></tr>
       <tr><td>Regional</td><td>$500k</td><td>600 nm</td><td>4</td><td>$650k</td></tr>
       <tr><td>Hub</td><td>$1.5M</td><td>1,500 nm</td><td>6</td><td>$1.65M</td></tr>
       </tbody></table>
       <p>The last column includes the first gate at one outstation. It assumes you have no gate credit and leaves out aircraft and supplies. You can run up to eight bases. A seaplane base can serve as an outstation, but neither it nor a helipad can host a company base.</p>
-      <div class="note">If you’re planning around Paine Field (KPAE), check its type in the game first. If the card says Regional, budget $500,000 for the base and $150,000 for the gate. Reserving another $16,800 covers a week of supplies if you have to buy them all. You’ll still need cash for aircraft expenses. Try your own airports in the <a href="#planner">base planner</a>.</div>
+      <div class="note">We’ve already paid for Paine Field. From here, <strong>$166,800</strong> covers our first gate and a full week of supplies if we buy every kilogram. Leave room for aircraft expenses, too. See the <a href="#outstations">four proposed outstations</a> or test another plan in the <a href="#planner">base planner</a>.</div>
       <h3 id="gates">Matching gates to planes</h3>
       <p>The number of gates determines how many passengers or how much freight an outstation can handle on one flight. Before sending a Captain to open one, check the map for an airport or seaplane base 10 to 300 nautical miles away that can supply building materials.</p>
       <p>At the chosen site, a Captain, Deputy Chief or Chief Pilot can select Company → Bases → Outstation here and pay for the first gate. You’ll see jobs tagged with the company name on nearby boards. Any pilot can bring materials from within 300 nautical miles, up to two tonnes per flight. The gate opens when the last load arrives.</p>
@@ -154,7 +229,7 @@
       <p>For the first four tonnes alone, a Swallow carrying 200 kg at a time needs 20 trips. A Puffin can do it in as few as three. If we have pilots to fly a Puffin, it can keep carrying full loads to the new station after construction.</p>
       <h3 id="tiers">Which jobs earn a daily bonus?</h3>
       <p>Set Today’s focus on the base you want everyone to work on. This puts a label on its jobs so pilots can find them. The label itself doesn’t increase pay. For progress toward the bonus, check that the job names the base’s daily goal.</p>
-      <p>Start with the featured run, a charter whose passengers can travel on several planes. If your team delivers every passenger, everyone who took part earns an extra 50%. A one-gate station might have 38 passengers waiting. Two full Puffin loads would finish the charter.</p>
+      <p>Each day, Paine Field offers one featured charter to one of its completed outstations. Check how many passengers are waiting and line up enough pilots and planes to take them all. With 38 passengers, two full Puffin loads would do it. Seats go to the first planes to take off. Once everyone lands, each pilot who helped fill the <a href="https://pilots.nimblebit.com/wiki/charters.html">shared charter</a> earns an extra 50%.</p>
       <p>Regular network jobs pay 15% extra and count toward the goal. They link a base to its outstations or two outstations belonging to that same base. Supply runs to the base and qualifying gate deliveries count too. A connecting flight between bases also pays 15% extra, but neither that trip nor a local job outside the network advances the goal.</p>
       <p>Start with $60,000 and add an amount for each completed outstation. A station with one gate adds $20,000, one with two gates adds $50,000 and one with three adds $100,000. With a single one-gate station, the target is $80,000. Here’s what the company and its pilots earn at each milestone.</p>
       <table><thead><tr><th>Threshold</th><th>Credited pay</th><th>Treasury bonus</th><th>Pilot bonus on individual pay</th></tr></thead><tbody>
@@ -184,7 +259,7 @@
 
     <article id="buy" data-title="Aircraft buying order" data-icon="plane" data-group="Company guide">
       <h2>What should Western Sky buy next?</h2>
-      <p>Keep the Swallow and set aside the <a href="#base-cost">Paine Field budget</a>. Buy a <strong>$220,000 Puffin</strong> when a Multi-Engine pilot can put it to work on our first gate or regular group charters. A <strong>$125,000 Merlin</strong> comes second, and only if pilots keep missing longer searches while they wait for a plane.</p>
+      <p>Keep the Swallow and set aside the money for <a href="#outstations">our first gate at Port Townsend</a>. Buy a <strong>$220,000 Puffin</strong> when a Multi-Engine pilot can put it to work on construction or regular group charters. A <strong>$125,000 Merlin</strong> comes second, and only if pilots keep missing longer searches while they wait for a plane.</p>
       <div class="note">Every flight in our <a href="#sample">24-flight sample</a> started or ended at Port Townsend, Whidbey Air Park or Snohomish. Based on published runway lengths, the Swallow, Puffin and Merlin could use both ends of all 24 trips. The Shire would miss every one.</div>
       <h3 id="swallow">Keep the Swallow on the coast</h3>
       <p>On one visit to Port Townsend, our pilot flew three sea searches in a row. The Swallow brought <a href="#sea">$17,391 to Western Sky</a> before expenses, and each landing helped us hold the field. A bigger cabin offers little advantage on a search, and the Swallow already cruises a little faster than the Puffin at 172 knots against 170.</p>
@@ -198,7 +273,7 @@
       <p>Decatur Shores (WN07) is another good place to check. On a later visit, one Mount Olympus search and three tours there brought in $12,330 before costs.</p>
       <h3 id="puffin">1. Buy a Puffin for the first gate</h3>
       <p>Line up a pilot with the <a href="#licenses">Multi-Engine rating</a> and buy the Puffin when we’re ready to move gate materials or regularly have groups to carry. It takes 19 passengers or 1.8 tonnes, exactly what a <a href="#gates">one-gate outstation</a> can handle. It needs just 1,300 feet of runway, so we can use it across the Sound.</p>
-      <p>Suppose we open an outstation at Port Townsend. We’ll need to fly in four tonnes of materials from nearby boards. With a 200 kg hold, the Swallow needs at least 20 deliveries. A Puffin could do it in three, then carry full loads back to Paine Field once the gate opens. Those flights also give the pilot <a href="#twin-time">twin-engine hours</a> toward the Jet rating.</p>
+      <p>For the <a href="#port-townsend">Port Townsend outstation</a>, we’ll need to fly in four tonnes of materials. With a 200 kg hold, the Swallow needs at least 20 deliveries. A Puffin could do it in three, then carry full loads back to Paine Field once the gate opens. Those flights also give the pilot <a href="#twin-time">twin-engine hours</a> toward the Jet rating.</p>
       <p>On a separate trip from Sea-Tac (KSEA) to Port Angeles (KNOW), our Swallow took four of 25 passengers. With all seats still available, a Puffin could take 19 and leave six for teammates. If the crew delivers everyone on a <a href="https://pilots.nimblebit.com/wiki/charters.html">shared charter</a> in time, each participant earns a 50% bonus. We’ve seen that group size once, so we’d base the purchase on the gate unless similar charters keep turning up.</p>
       <h3 id="merlin">2. Add a Merlin if pilots have to wait</h3>
       <p>Once the Puffin is busy hauling loads, watch what happens at Port Townsend and Snohomish. If two Private Pilots regularly want the Swallow at the same time, try a <a href="#request">handoff</a> first. If we still miss longer searches, our next pick is the <strong>$125,000 Merlin</strong>. It needs 2,100 feet of runway, well within the published lengths at both fields.</p>
@@ -236,7 +311,7 @@
       <tr data-airport="W28"><td><a href="https://www.airnav.com/airport/W28">W28 · Sequim</a></td><td>3,508</td><td>Two Mount Olympus searches back to back.</td></tr>
       <tr data-airport="KOKH"><td><a href="https://delaurentisairport.com/about/">KOKH · Oak Harbor</a></td><td>3,265</td><td>Fresh goods in, medical delivery back to 0S9.</td></tr>
       <tr data-airport="W16"><td><a href="https://airnav.com/airport/W16">W16 · Monroe</a></td><td>2,087</td><td>Use the Swallow for light work here.</td></tr>
-      <tr data-airport="KPAE"><td><a href="https://www.airnav.com/airport/KPAE">KPAE · Paine Field</a></td><td>9,010</td><td>Planned base. Look for tours and charters.</td></tr>
+      <tr data-airport="KPAE"><td><a href="https://www.airnav.com/airport/KPAE">KPAE · Paine Field</a></td><td>9,010</td><td>Our Regional base. Look for <a href="#outstations">network jobs</a> and the featured run once the first gate opens.</td></tr>
       <tr data-airport="KSEA"><td><a href="https://www.airnav.com/airport/KSEA">KSEA · Sea-Tac</a></td><td>11,901</td><td>Starting point for the 25-person group charter.</td></tr>
       <tr data-airport="KNOW"><td><a href="https://www.airnav.com/airport/KNOW">KNOW · Port Angeles</a></td><td>4,500</td><td>The charter landed here. Two searches followed.</td></tr>
       <tr data-airport="1WA6"><td><a href="https://www.airnav.com/airport/1WA6">1WA6 · Fall City</a></td><td>3,000</td><td>Medical delivery from S43, then a charter to 0S9.</td></tr>
@@ -244,7 +319,7 @@
       <tr data-airport="KRNT"><td><a href="https://www.airnav.com/airport/KRNT">KRNT · Renton</a></td><td>5,382</td><td>A pair of passenger charters to and from S43.</td></tr>
       </tbody></table>
       <h3 id="approval">Before we spend company money</h3>
-      <div class="note"><strong>How much should we save?</strong> Check Paine Field’s airport type in the game. If it’s Regional, $500,000 for the base, $150,000 for one outstation gate and $220,000 for the Puffin come to <strong>$870,000</strong> before supplies and operating cash. Subtract anything already funded and any gate credit we can use. Try other airport types in the <a href="#planner">base planner</a>.</div>
+      <div class="note"><strong>How much should we save?</strong> With Paine Field already open, $150,000 for the first gate and $220,000 for the Puffin come to <strong>$370,000</strong> before supplies and operating cash. Subtract any gate credit we can use. The <a href="#planner">base planner</a> shows how the supply bill changes as we expand.</div>
       <p>These receipts show what one Swallow pilot chose. <a href="https://pilots.nimblebit.com/wiki/board.html">Each plane gets its own board</a>, and offers refresh every half hour. If you can borrow a candidate at the same airport, switch to it and compare the jobs. Otherwise expand the jobs your plane can’t take. Over several boards, note the destination, load, pay, time and what kept you from flying.</p>
       <p>Compare what we’d keep per hour after expenses with the best work we could fly anyway. For a second plane, count the jobs we’d otherwise miss. If the Merlin would add $2,500 an hour to the treasury, for example, its $125,000 price would take 50 hours of that extra flying to recover. Leave out deposits and one-time pilot awards.</p>
       <p>First Officers can use <strong>Shop → Ask WSK</strong>. Tell the crew who can fly the plane and where. Captains and higher ranks can buy for WSK from the treasury within their <a href="#govern">spending limits</a>. At the default $250,000 daily limit, a Captain who buys the Puffin has only $30,000 left that UTC day. Plan the gate purchase accordingly.</p>
@@ -424,28 +499,28 @@
     </article>
 
     <article id="planner" data-title="Base planner" data-icon="map" data-group="Tools" class="wide">
-      <h2>Should we add another gate?</h2>
-      <p>Another gate lets us carry more passengers, but it also raises the daily goal. Try the numbers from an ordinary day at Western Sky, then from a busy one. How often would we still earn a bonus after the upgrade?</p>
-      <p>Use the total job pay shown on the base card and the part you earned by flying. Cash deposits don’t count. Count each outstation once. To upgrade the example station, change the one-gate count from 1 to 0 and the two-gate count from 0 to 1.</p>
+      <h2>Can we afford the next outstation?</h2>
+      <p>Try a typical day’s pay to see how another station would change everyone’s bonus. The default example uses Paine Field and one gate at Port Townsend. You can also load any stage of our <a href="#outstations">four-airport plan</a>.</p>
+      <p>Use the qualifying pay on the base card and the part you earned by flying. Leave out deposits. Count each outstation once. For a second airport, raise the one-gate count to 2. To upgrade Port Townsend instead, set the one-gate count to 0 and the two-gate count to 1.</p>
       <form id="base" class="panel">
         <div class="controls">
           <label>Airport type<select name="kind"><option>Airstrip</option><option selected>Regional</option><option>Hub</option></select></label>
           <label>One-gate stations<input name="one" type="number" min="0" max="6" value="1" required></label>
           <label>Two-gate stations<input name="two" type="number" min="0" max="6" value="0" required></label>
           <label>Three-gate stations<input name="three" type="number" min="0" max="6" value="0" required></label>
-          <label>Eligible pay today ($)<input name="earned" type="number" min="0" value="100000" required></label>
+          <label>Eligible pay today ($)<input name="earned" type="number" min="0" value="120000" required></label>
           <label>Pay from your flights ($)<input name="mine" type="number" min="0" value="20000" required></label>
         </div>
-        <div class="choices"><span id="base-limit"></span><button type="reset">Reset example</button></div>
+        <div class="choices"><label><input type="checkbox" name="built" checked>We already own the base</label><span id="base-limit"></span><button type="reset">Reset example</button></div>
       </form>
       <div id="base-result" aria-live="polite"></div>
       <h3 id="costs">What the construction budget covers</h3>
-      <p>The planner prices a land network built from scratch, including the base and every gate needed at each outstation. To estimate the cost of expanding an existing network, compare the construction totals before and after your change. Any gate credit you hold will reduce what you need in cash.</p>
+      <p>We’ve paid for Paine Field, so the planner starts with the cost of the gates alone. Clear the checkbox to price a new base too. Each total includes all the gates in your plan. Subtract the cost of gates you already have and any credit you can use toward the others.</p>
       <p>Once you’ve paid for a gate, pilots still have to deliver the building materials. The weekly supply figure covers running the completed network, assuming you purchase every kilogram at $30. Starting stock and supply flights reduce what you’ll spend. Budget separately for planes and their operating costs.</p>
       <h3 id="bonus">Your share of the bonus</h3>
-      <p>The game uses the highest <a href="#tiers">bonus level</a> you reach by midnight UTC. Your company earns a percentage of the base’s qualifying pay, and you earn a percentage of your own part. In the starting example, the $20,000 you earned on qualifying jobs brings you another $5,000 while the company earns $50,000.</p>
+      <p>The game uses the highest <a href="#tiers">bonus level</a> you reach by midnight UTC. With one gate at Port Townsend and $120,000 in qualifying pay, Western Sky earns a $90,000 bonus. If you flew $20,000 of that work, you earn another $7,000.</p>
       <p>Bonuses stop growing at twice the goal. Beyond that point, the totals alone can’t tell us which of your flights counted before the cap, so we show the personal rate and leave the final amount to the game.</p>
-      <div class="refs"><a href="https://pilots.nimblebit.com/wiki/network.html">Network rules</a><a href="https://pilots.nimblebit.com/wiki/bases.html">Base costs</a><a href="#owner">Owner’s guide</a></div>
+      <div class="refs"><a href="#outstations">Outstation build order</a><a href="https://pilots.nimblebit.com/wiki/network.html">Network rules</a><a href="https://pilots.nimblebit.com/wiki/bases.html">Base costs</a><a href="#owner">Owner’s guide</a></div>
     </article>
 
     <article id="study" data-title="Flight analysis" data-icon="log" data-group="Field notes" class="wide">
@@ -473,6 +548,7 @@
       <h3 id="evidence">Where the advice comes from</h3>
       <p>For game rules and prices, we use <a href="https://pilots.nimblebit.com/wiki/index.html">NimbleBit’s official wiki</a>. The links at the end of each chapter take you to the relevant pages. In the <a href="#fleet">aircraft explorer</a>, select a name to see the official profile behind the numbers. For rotorcraft, balloons, airships, gifts and aircraft you can restore, see the <a href="https://pilots.nimblebit.com/wiki/fleet.html">complete fleet list</a>.</p>
       <p>Our flight examples come from a study of build 255 and the flights we logged afterward. You can <a href="#study">check the 24 receipts</a> behind the earnings comparison. We’ve left out pilot names and account details. Before you fly across the map for a shared plane or a close airport contest, check Company in the game. The location and standings may have changed since our visit.</p>
+      <p>Western Sky confirmed that <a href="#outstations">Paine Field is our Regional base</a>. Our proposed outstations draw on a wider <a href="#station-evidence">60-flight history</a> that includes those 24 receipts. The route chart shows where we’d build. For current construction, open Company → Bases.</p>
       <p>Other pilots have found different ways through the early licenses. In a <a href="https://www.reddit.com/r/PocketPilots/comments/1yafufl/progression/">discussion about getting past the Skylark</a>, some recommended coastal searches or a company plane. One solo pilot remembered going straight from the Skylark to a Puffin. That’s worth considering if you’d prefer to save your cash for a twin.</p>
       <p>Our <a href="#buy">company buying order</a> combines those receipts with what we expect to haul for a first gate. The <a href="#runways">runway table</a> links to real airport records as a first estimate. We haven’t verified every length on the in-game cards. The short charter comparison uses published example fares and costs, so you can repeat it even when that job isn’t on your board.</p>
       <h3 id="keys">Reading the numbers</h3>

@@ -156,6 +156,32 @@ input[type=checkbox]{accent-color:var(--teal);margin:0 7px 0 0;width:17px;height
 .metrics span,.metrics strong{display:block;line-height:1.4}
 .metrics span{font-weight:650;font-size:14px}
 .metrics strong{font-size:clamp(20px,2vw,29px);margin-top:5px;letter-spacing:-.04em}
+.network-plan{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden}
+#station-chart{display:block;width:100%;height:100%;background:radial-gradient(ellipse at 50% 80%,#205563,#102f43);color:#c3e4e6;stroke:none;overflow:hidden}
+#station-chart text{text-anchor:middle;fill:#ecf6f3;font:700 17px DM,sans-serif;letter-spacing:.7px;paint-order:stroke;stroke:#133c4a;stroke-width:4}
+#station-chart .leg path{stroke:#b1cdd3;stroke-width:2;stroke-dasharray:4 6}
+#station-chart .leg circle{stroke:#b1cdd3;fill:#123549;stroke-width:2}
+#station-chart .leg circle+text{font-size:14px;letter-spacing:0;stroke:none}
+#station-chart .included path{stroke:#89ecdb;stroke-width:3;stroke-dasharray:none}
+#station-chart .included circle{stroke:#89ecdb;fill:#89ecdb}
+#station-chart .included circle+text{fill:#0e3141}
+#station-chart .home-pin text{fill:#ffcc86}
+#station-chart .chart-key text{fill:currentColor;font-size:13px}
+.stages{padding:18px 21px;line-height:1.4}
+.preview-help:not([hidden]){display:block;font-size:14px;margin:5px 0 12px;color:var(--muted)}
+.stages button{width:100%;justify-content:start;text-align:left;gap:14px;color:var(--ink);font-size:16px;font-weight:740;padding:9px 12px;border-radius:9px;border:1px solid transparent}
+.stages button:hover{border-color:var(--rule)}
+.stages button[aria-pressed=true]{background:var(--soft);color:var(--tag);border-color:var(--tag)}
+.stages button b{display:grid;place-items:center;border:1px solid var(--rule);width:30px;height:30px;border-radius:50%;font-size:14px;font-weight:700;background:var(--card)}
+.stages button[aria-pressed=true] b{background:var(--tag);color:var(--card);border-color:var(--tag)}
+.stages small{display:block;color:var(--muted);font-weight:600;margin-top:1px;letter-spacing:.02em}
+#stage-totals{grid-column:1/-1;padding:15px 18px;text-align:right;border-top:1px solid var(--rule)}
+#stage-totals:empty{display:none}
+#stage-totals .metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 9px;text-align:left}
+#stage-totals .metrics div{padding:11px 13px;display:block}
+#stage-totals .metrics strong{font-size:23px;margin-top:2px}
+#stage-totals .metrics span{font-size:13px}
+#outstations .hint{font-weight:500}
 #split-result,#base-result{overflow-x:auto}
 #split-result table,#base-result table{border:1px solid var(--rule)}
 dialog{padding:0;width:min(580px,94vw);margin:10vh auto 0;background:var(--card);color:var(--text);border:1px solid var(--rule);border-radius:15px;box-shadow:0 30px 100px #0002}
@@ -221,6 +247,17 @@ h1{font-size:5cqw}
   .cover{aspect-ratio:3}
 }
 @media(max-width:700px){
+  .network-plan{grid-template-columns:1fr}
+  #station-chart{height:auto;max-height:305px}
+  .stages{padding:15px}
+  .stages [role=group]{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .stages button{padding:7px 4px;gap:6px;font-size:14px;line-height:1.3;align-items:flex-start}
+  .stages button b{width:22px;height:22px;font-size:12px;flex-shrink:0}
+  .stages small{font-size:12px;margin-top:4px;letter-spacing:0}
+  #stage-totals{padding:12px}
+  #stage-totals .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #stage-totals .metrics strong{font-size:20px}
+  #stage-totals .metrics div{padding:10px}
   .bar{padding:0 12px;gap:5px}
   .brand img{width:47px}
   .brand small{font-size:9px;letter-spacing:2px}
