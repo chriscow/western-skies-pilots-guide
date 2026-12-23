@@ -138,14 +138,55 @@
     ]) + (warning ? `<p>${warning}</p>` : "") + `<p class="note">${nextStep}</p>` + comparison;
   }
 
-  function purchase({ available, credit }, fields) {
+  function dispatch({ paine, port, remaining }) {
+    // Both current networks have one one-gate outstation. Between milestones the
+    // combined bonus is linear, so a best split exists at a milestone or endpoint.
+    const goal = network(1, 0, 0).goal;
+    const marks = tiers.map(t => goal * t.threshold / 100);
+    const cap = 2 * goal;
+    const bonus = earned => settlement(goal, earned).company;
+    const current = bonus(paine) + bonus(port);
+    const work = Math.min(remaining, Math.max(0, cap - paine) + Math.max(0, cap - port));
+    const splits = [work, 0, ...marks.flatMap(m => [m - paine, work - (m - port)])];
+    let best = current, north = 0;
+    for (const share of splits) {
+      if (share < 0 || share > work) continue;
+      const total = bonus(paine + share) + bonus(port + work - share);
+      if (total > best) {
+        best = total;
+        north = share;
+      }
+    }
+    const gap = paid => {
+      const next = marks.find(m => m > paid);
+      return next ? money(next - paid) : "At cap";
+    };
+    const score = metrics([
+      ["KPAE to next tier", gap(paine)], ["0S9 to next tier", gap(port)],
+      ["Bonus so far", money(current)]
+    ]);
+    if (paine >= cap && port >= cap) return score + '<p class="note">Both bonuses are at their maximum. Look for work that pays well or helps hold an airport.</p>';
+    if (!remaining) return score + '<p class="note">With no more flights, this is the combined treasury bonus at midnight UTC.</p>';
+    if (best === current) return score + '<p class="note">Even together, these flights fall short of the first bonus at either base. Take the best paying jobs or see if another pilot can help close a gap.</p>';
+    const parts = [];
+    if (north) parts.push(`<strong>${money(north)} at Paine Field</strong> (KPAE ↔ KBLI)`);
+    if (work > north) parts.push(`<strong>${money(work - north)} at Port Townsend</strong> (0S9 ↔ KFHR)`);
+    const extra = remaining > work ? ` The remaining ${money(remaining - work)} is above both bonus caps.` : "";
+    return score + `<p class="note">Aim for another ${parts.join(" and ")}. That would bring the combined treasury bonus to <strong>${money(best)}</strong>, a gain of ${money(best - current)}.${extra}</p>`;
+  }
+
+  function purchase({ available, credit, openStations }, fields) {
     const next = fields.purchase.value;
-    const stations = { "0S9": 1, puffin: 1, W10: 2, S43: 3, WN07: 4 }[next];
     const plane = next === "puffin";
+    if (!plane && openStations >= sites.Regional.limit + sites.Airstrip.limit) {
+      return '<p class="note">All six outstation slots are full. Check Company → Bases before planning another gate.</p>';
+    }
     const price = plane ? fleet.find(p => p.id === next).price : network(1, 0, 0).gates;
     const applied = plane ? 0 : Math.min(price, credit);
     const cash = price - applied;
-    const reserve = network(stations, 0, 0).daily * 7 * 30;
+    const stations = openStations + (plane ? 0 : 1);
+    // Keep a week of stock for both bases plus all their completed outstations.
+    const reserve = (2 + stations) * 40 * 7 * 30;
     const balance = available - cash - reserve;
     const subject = plane ? "the Puffin" : "the gate at " + next;
     const note = plane ? "Keep any gate credit for the next outstation." :
@@ -158,32 +199,40 @@
     ]) + `<p>${advice} ${note}</p>`;
   }
 
+  connect("dispatch", "dispatch-result", dispatch);
   connect("budget", "budget-result", purchase);
   connect("pay", "split-result", pay);
   connect("base", "base-result", base);
 
   const stages = document.querySelectorAll(".stages button");
-  const legs = document.querySelectorAll("#station-chart .leg");
+  const routes = document.querySelectorAll("#station-chart .route-pair");
   const totals = document.getElementById("stage-totals");
   const baseForm = document.getElementById("base");
-  function preview(step) {
-    for (const button of stages) button.setAttribute("aria-pressed", String(+button.dataset.step === step));
-    for (const leg of legs) leg.classList.toggle("included", +leg.dataset.leg <= step);
-    const { gates, tonnes, daily, goal } = network(step, 0, 0);
+  function preview(selected) {
+    const { base, add } = selected.dataset;
+    for (const button of stages) button.setAttribute("aria-pressed", String(button === selected));
+    for (const route of routes) {
+      const active = route.dataset.base === base;
+      route.classList.toggle("active", active);
+      route.querySelector(".proposed").classList.toggle("included", active && Boolean(add));
+    }
+    // Each base already has one paid, completed gate. Only quote the additional work.
+    const current = network(1, 0, 0);
+    const plan = add ? network(2, 0, 0) : current;
     totals.innerHTML = metrics([
-      ["Gates before credit", money(gates)], ["Materials", `${tonnes} t`],
-      ["Daily goal", money(goal)], ["Daily supplies", `${daily} kg`]
-    ]) + `<a class="more" href="#planner">Plan for ${step} ${step === 1 ? "outstation" : "outstations"} →</a>`;
+      ["Daily goal", money(plan.goal)], ["Daily supplies", `${plan.daily} kg`],
+      ["New gate cost", money(plan.gates - current.gates)], ["New materials", `${plan.tonnes - current.tonnes} t`]
+    ]) + `<a class="more" href="#planner">Plan for ${base}${add ? " with " + add : " today"} →</a>`;
     totals.querySelector("a").onclick = () => {
       const fields = baseForm.elements;
       fields.built.checked = true;
-      fields.kind.value = "Regional";
-      fields.one.value = step;
+      fields.kind.value = base === "KPAE" ? "Regional" : "Airstrip";
+      fields.one.value = plan.stations;
       fields.two.value = fields.three.value = 0;
       baseForm.dispatchEvent(new Event("input"));
     };
   }
-  for (const button of stages) button.onclick = () => preview(+button.dataset.step);
-  document.querySelector(".preview-help").hidden = false;
-  preview(1);
+  for (const button of stages) button.onclick = () => preview(button);
+  document.querySelector(".stages [role=group]").hidden = false;
+  preview(stages[0]);
 })();
