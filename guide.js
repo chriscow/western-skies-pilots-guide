@@ -44,7 +44,7 @@ for (const page of chapters) {
   const local = [...page.querySelectorAll('h3')];
   page.insertAdjacentHTML('afterbegin','<div class="crumb"><a href="#overview">Overview</a>'+icon('go')+current+'</div>');
   if (local.length > 1) {
-    const links = local.map(h => '<a href="#'+h.id+'">'+h.textContent+'</a>').join('');
+    const links = local.map(h => '<a href="#'+h.id+'">'+(h.dataset.short || h.textContent)+'</a>').join('');
     page.querySelector('h3').insertAdjacentHTML('beforebegin','<nav class="jump" aria-label="On this page">'+links+'</nav>');
   }
   const next = chapters[chapters.indexOf(page)+1] || chapters[0];

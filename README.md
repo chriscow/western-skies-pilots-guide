@@ -2,22 +2,15 @@
 
 **[Open the Pocket Pilots strategy guide for Western Sky pilots](https://chriscow.github.io/western-skies-pilots-guide/)**
 
-One of our pilots earned $1,646 for flying mail from Snohomish to Port Townsend. That delivery also won the airport for Western Sky. Sometimes the job that helps the crew most is a few rows down the board.
+Help Western Sky earn daily bonuses at Paine Field and Port Townsend. We’re saving for a shared 19-seat Puffin.
 
-New to Pocket Pilots? [Follow one of our flights to Whidbey](https://chriscow.github.io/western-skies-pilots-guide/#start), from picking a job to switching planes on the island. The [pilot glossary](https://chriscow.github.io/western-skies-pilots-guide/#glossary) explains airport codes and job labels, and [NimbleBit’s wiki](https://pilots.nimblebit.com/wiki/start.html) shows you around the game.
+## Where to start
 
-If you’re already flying with us, [plan your next flight](https://chriscow.github.io/western-skies-pilots-guide/#member) or go straight to the topic you need.
-
-- [Western Sky’s spending plan](https://chriscow.github.io/western-skies-pilots-guide/#spending) explains when a shared Puffin can earn more than another gate. Use the [cash calculator](https://chriscow.github.io/western-skies-pilots-guide/#cash-check) to see what we’d have left after setting aside a week of supplies.
-- [Which base needs the next flight?](https://chriscow.github.io/western-skies-pilots-guide/#focus) compares both daily goals. Enter the amounts credited at each base and the work the crew can still finish before midnight UTC.
-- [Finding gate materials](https://chriscow.github.io/western-skies-pilots-guide/#materials) shows where to look for BUILD jobs, how to recognize a WSK delivery and why an airport might have none.
-- [Flying over Puget Sound](https://chriscow.github.io/western-skies-pilots-guide/#study) shows what the pilot kept and what went to the company on 24 jobs. Try the [pay calculator](https://chriscow.github.io/western-skies-pilots-guide/#calculator) with a receipt of your own.
-- [Company aircraft](https://chriscow.github.io/western-skies-pilots-guide/#buy) explains why we’d keep the Swallow on coastal searches, use a Puffin for group charters and wait on a Merlin until pilots start missing work. If you’re spending your own cash, see [Buying your own plane](https://chriscow.github.io/western-skies-pilots-guide/#personal).
-- [The aircraft explorer](https://chriscow.github.io/western-skies-pilots-guide/#fleet) compares what Western Sky and its pilots would keep on a charter. Pick a local airport or enter the length of the shorter runway on your route.
-- [Bases and outstations](https://chriscow.github.io/western-skies-pilots-guide/#outstations) shows our Paine Field–Bellingham and Port Townsend–Friday Harbor routes. Compare adding Whidbey Air Park to the first network or Port Angeles to the second.
-- [Running two bases](https://chriscow.github.io/western-skies-pilots-guide/#owner) covers construction, supplies and the featured charter. The [base planner](https://chriscow.github.io/western-skies-pilots-guide/#planner) compares today’s bonus with what the same work would earn after we added an outstation.
-
-If you’re still flying the free Skylark, [start with Private Pilot](https://chriscow.github.io/western-skies-pilots-guide/#start).
+- [Choose a flight](https://chriscow.github.io/western-skies-pilots-guide/#member) on Paine Field–Bellingham or Port Townsend–Friday Harbor. [Compare both goals](https://chriscow.github.io/western-skies-pilots-guide/#focus) to see where the next flight helps most.
+- [Take your first paid flight](https://chriscow.github.io/western-skies-pilots-guide/#first-job) in the free Skylark. Look up terms in our [pilot glossary](https://chriscow.github.io/western-skies-pilots-guide/#glossary) or [NimbleBit’s wiki](https://pilots.nimblebit.com/wiki/start.html).
+- [Compare planes](https://chriscow.github.io/western-skies-pilots-guide/#fleet) and [check your pay](https://chriscow.github.io/western-skies-pilots-guide/#calculator) before buying.
+- [Review the spending plan](https://chriscow.github.io/western-skies-pilots-guide/#spending) or use the [route map](https://chriscow.github.io/western-skies-pilots-guide/#outstations) to compare possible outstations.
+- [Find BUILD jobs](https://chriscow.github.io/western-skies-pilots-guide/#materials) when Western Sky starts a new gate.
 
 ## Reading offline and updating the guide
 
