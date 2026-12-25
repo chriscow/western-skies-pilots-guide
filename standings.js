@@ -34,11 +34,11 @@
     // The scheduled check begins every six hours from this UTC anchor. It may
     // fail or find no score changes, so it is not a promise of a new snapshot.
     const interval = 6 * 3600000;
-    const anchor = Date.parse('2026-12-25T17:02:35Z');
+    const anchor = Date.parse('2026-12-25T22:58:51Z');
     const next = new Date(anchor + Math.max(0, Math.floor((Date.now() - anchor) / interval) + 1) * interval);
     const nextUTC = next.toISOString().slice(0, 16).replace('T', ' ');
     el('refresh').textContent = 'Last published snapshot: ' + displayDate + ' at ' + asOf.slice(11, 16) +
-      ' UTC. Next scheduled check: ' + nextUTC + ' UTC. Checks run about every six hours; publication may take several minutes or remain unchanged.';
+      ' UTC. Next expected check: about ' + nextUTC + ' UTC. Checks run about every six hours; scheduling may vary, and publication may take several minutes or remain unchanged.';
   }
   showDate();
   window.setInterval(showDate, 60000);
