@@ -41,6 +41,7 @@
       ' UTC. Next scheduled check: ' + nextUTC + ' UTC. Checks run about every six hours; publication may take several minutes or remain unchanged.';
   }
   showDate();
+  window.setInterval(showDate, 60000);
   window.addEventListener('pageshow', showDate);
   document.addEventListener('visibilitychange', showDate);
 
