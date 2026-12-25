@@ -10,11 +10,13 @@
 <meta property="og:description" content="A Pocket Pilots strategy guide for Western Sky pilots.">
 <meta property="og:image" content="https://chriscow.github.io/western-skies-pilots-guide/assets/sound.png">
 <link rel="icon" href="assets/wings.svg">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script defer src="fleet.js?v=2"></script>
 <script defer src="study.js?v=2"></script>
 <script defer src="guide.js?v=6"></script>
 <script defer src="calculators.js?v=5"></script>
+<script defer src="standings-data.js"></script>
+<script defer src="standings.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to guide</a>
@@ -214,8 +216,33 @@
 
     <article id="airports" data-title="Airport control & events" data-icon="flag" data-group="Company guide">
       <h2>Which airports are worth holding?</h2>
-      <p>Protect Whidbey, Sequim and Decatur Shores for the fees they earn. Try to win back Port Townsend when a few flights could close the gap.</p>
+      <p>Check the closest races before you pick a job. One landing can protect a narrow lead or win a nearby field. When two jobs look equally good, favor the airport that <a href="#defense">earns more in fees</a>.</p>
       <p>Most deliveries earn points called <a href="https://pilots.nimblebit.com/wiki/influence.html">influence</a> where you land. A single <a href="#choose">mail run</a> once put us ahead at Port Townsend. Opening an <a href="#outstations">outstation</a> alone won’t win the airport.</p>
+      <h3 id="standings" data-short="Standings">Where could one flight change the lead?</h3>
+      <p id="board-intro">Check Company → Airports or tap the podium on the in-game map for the latest standings around Paine Field.</p>
+      <section class="panel" id="airport-board" aria-labelledby="standings" hidden>
+        <div id="board-date" class="hint"></div>
+        <div class="controls">
+          <label>Airport or place<input type="search" id="board-query" placeholder="Try W10 or Lopez" autocomplete="off"></label>
+          <label>Show<select id="board-filter">
+            <option value="all">All fields</option><option value="close">Our close races</option>
+            <option value="held">Held by us</option><option value="target">Other fields</option>
+            <option value="islands">Island airports</option><option value="san">San Juans</option>
+          </select></label>
+          <label>Order by<select id="board-sort">
+            <option value="margin">Smallest margin</option><option value="near">Nearest to KPAE</option>
+            <option value="name">Airport code</option>
+          </select></label>
+        </div>
+        <div class="scroll" role="region" aria-label="Airport standings near Paine Field">
+          <table aria-label="Western Sky compared with the strongest rival">
+            <thead><tr><th scope="col">Airport</th><th scope="col">Our margin</th><th scope="col">Western Sky</th><th scope="col">Strongest rival</th><th scope="col">From KPAE</th></tr></thead>
+            <tbody id="board-rows"></tbody>
+          </table>
+        </div>
+        <div class="choices"><span aria-live="polite" id="board-count"></span><button type="button" id="board-more" aria-controls="board-rows" aria-expanded="false">Show all</button></div>
+        <p class="hint">A positive margin means we lead. To take first, earn one more point than the gap. A close race means we’re in the top two and second is within 20% of first. An asterisk marks an estimate using zero for an unlisted score. Scroll across for rivals and distances.</p>
+      </section>
       <h3 id="influence" data-short="Influence">How to win an airport</h3>
       <p>Lead the standings with at least $2,000 in influence. The game uses job values to score deliveries, so you keep your pay. Helipads and seaplane bases don’t qualify.</p>
       <p>Fly an ordinary delivery into the airport, then try a tour or search that brings you back. Our $5,080 Snoqualmie Falls tour added exactly $5,080 at Paine Field. The photo tip went only to the pilot. Allow time for the board to refresh.</p>
@@ -224,7 +251,6 @@
       <p>Scores include this week’s influence plus half of last week’s. Every Thursday at 00:00 UTC the older week drops out.</p>
       <div class="note">If we earned $40,000 last week and $12,000 this week, our score is $32,000 today. On Thursday it drops to $6,000. A rival can pass us overnight without flying.</div>
       <p>Tap the podium on the airport card to see the gap. Each pilot can add up to $250,000 per airport per week. Near the limit? Ask a teammate to cover the field.</p>
-      <p>We were second at <strong>Port Townsend (0S9)</strong> on December 23. Check the new standings in Company → Operations dashboard → Network → Company influence before chasing the lead.</p>
       <h3 id="defense" data-short="Fees">Service fees and alliances</h3>
       <p>Western Sky collects 5% on visiting pilots’ jobs at airports we hold. Members and allies are exempt. Both ends of a trip can charge fees. A company base can also collect fees at an unclaimed airport.</p>
       <p>Check <strong>Company → Ledger</strong> before sending pilots to defend a field. In one 24-hour period, Whidbey Air Park (W10), Sequim (W28) and Decatur Shores (WN07) earned about 60% of our fees.</p>

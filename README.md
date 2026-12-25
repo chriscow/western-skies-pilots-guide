@@ -11,12 +11,15 @@ Help Western Sky earn daily bonuses at Paine Field and Port Townsend. We’re sa
 - [Compare planes](https://chriscow.github.io/western-skies-pilots-guide/#fleet) and [check your pay](https://chriscow.github.io/western-skies-pilots-guide/#calculator) before buying.
 - [Review the spending plan](https://chriscow.github.io/western-skies-pilots-guide/#spending) or use the [route map](https://chriscow.github.io/western-skies-pilots-guide/#outstations) to compare possible outstations.
 - [Find BUILD jobs](https://chriscow.github.io/western-skies-pilots-guide/#materials) when Western Sky starts a new gate.
+- [Compare airport standings](https://chriscow.github.io/western-skies-pilots-guide/#standings) around Paine Field and the San Juan Islands. The closest margins appear first.
 
 ## Reading offline and updating the guide
 
 Open `index.html` in a browser to read the guide offline. To preview it on a local server, run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory. GitHub Pages publishes the root of the `main` branch.
 
 The articles live in `index.html`. Keep their IDs and the section IDs stable so shared links still work. The titles and groups supply the navigation in `guide.js`, and the formulas for pay and daily goals live in `calculators.js`.
+
+The airport chapter reads a public company score snapshot from `standings-data.js`. A separate scheduled task checks every six hours and publishes changed scores only. The timestamp shows when the published snapshot was collected. The page works offline. Reload it for a newer published snapshot or check the in-game leaderboard before committing to a flight. Distances from KPAE use approximate straight-line distances from [OurAirports](https://ourairports.com/countries/US/WA/).
 
 Before changing a price or rule, check [NimbleBit’s release notes](https://pilots.nimblebit.com/wiki/whats-new.html) and the relevant source linked in the chapter. The aircraft in `fleet.js` use each model’s published time and operating cost for direct trips of 25, 50 and 100 nautical miles. Keep each pair together. The [passenger fares](https://pilots.nimblebit.com/wiki/pay.html) live in `guide.js`.
 

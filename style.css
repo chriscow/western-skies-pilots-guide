@@ -398,3 +398,28 @@ h1{font-size:5cqw}
   .scroll{overflow:visible}#catalog tr>*{font-size:9px;padding:3px}
   h3{break-after:avoid}tr,.panel{break-inside:avoid}
 }
+
+/* Airport standings */
+#board-date{margin-bottom:16px}
+#airport-board .scroll{margin:18px 0 0}
+#airport-board .controls label{min-width:0}
+#airport-board :is(td,th){padding:10px 12px;white-space:nowrap;text-align:right;vertical-align:middle}
+#airport-board tr>:first-child{text-align:left;position:sticky;left:0;background-color:var(--card);box-shadow:1px 0 var(--rule)}
+#airport-board th:first-child{background:var(--soft)}
+#airport-board td:nth-child(2){font-weight:750}
+#airport-board small{display:block;color:var(--muted);font-weight:500;white-space:normal;overflow-wrap:anywhere;min-width:85px;max-width:170px}
+#airport-board .tight{color:#a33d03}
+.dark #airport-board .tight{color:#ffbf8c}
+#airport-board .ahead{color:var(--teal)}
+#airport-board .choices{margin-top:8px;min-height:35px}
+#airport-board button{padding:6px}
+#airport-board .hint{font-size:13px;line-height:1.5}
+#airport-board p.hint{margin:9px 0 0;font-weight:500}
+@media(max-width:650px){
+  #airport-board{padding:14px}
+  #airport-board .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #airport-board .controls label:first-child{grid-column:1/-1}
+  #airport-board select{font-size:14px;padding:8px}
+  #airport-board :is(td,th){padding:9px 8px}
+  #airport-board td:first-child small{width:94px}
+}
