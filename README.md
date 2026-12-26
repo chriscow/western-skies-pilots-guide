@@ -12,6 +12,7 @@ Help Western Sky earn daily bonuses at Paine Field and Port Townsend. We’re sa
 - [Review the spending plan](https://chriscow.github.io/western-skies-pilots-guide/#spending) or use the [route map](https://chriscow.github.io/western-skies-pilots-guide/#outstations) to compare possible outstations.
 - [Find BUILD jobs](https://chriscow.github.io/western-skies-pilots-guide/#materials) when Western Sky starts a new gate.
 - [Compare airport standings](https://chriscow.github.io/western-skies-pilots-guide/#standings) around Paine Field and the San Juan Islands. The closest margins appear first.
+- [Explore barn find leads](https://chriscow.github.io/western-skies-pilots-guide/#barn-finds) and check the map before traveling.
 
 ## Reading offline and updating the guide
 
