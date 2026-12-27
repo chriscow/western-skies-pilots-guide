@@ -73,7 +73,7 @@ h2{font-size:clamp(25px,1.95vw,30px);line-height:1.18;letter-spacing:-.038em;fon
 .home-routes{display:flex;flex-wrap:wrap;gap:6px 28px;margin:12px 0}
 .home-routes a{display:inline-flex;align-items:center;gap:8px}
 .home-routes a:before{content:"";width:8px;height:8px;background:var(--teal);border-radius:50%}
-.home-routes a+a:before{background:var(--gold)}
+.home-routes a:last-child:before{background:var(--gold)}
 article :is(p,li,dd) a[href^="https://pilots.nimblebit.com/wiki/"]:after{content:"\2060↗";display:inline;font-size:.74em;vertical-align:.12em;margin-left:.16em;font-weight:700}
 #glossary dl{margin:0}
 #glossary dt{font-size:1.02em;font-weight:750;color:var(--ink);margin:16px 0 2px}
@@ -136,7 +136,7 @@ h3{font-size:1.44em;font-weight:780;letter-spacing:-.03em;line-height:1.27;margi
 .build-example dl div:first-child dd{color:#ffce8a}
 #purchases :is(td,th):nth-last-child(-n+2){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 #purchases td:last-child{color:var(--tag);font-weight:730}
-#purchases td:nth-child(2) a{font-weight:700}
+#purchases tbody tr:last-child{font-weight:730}
 #spending .hint{font-weight:500}
 ul,ol{padding-left:24px}
 li{padding-left:4px;margin:.55em 0}
@@ -171,7 +171,7 @@ summary{color:var(--teal);cursor:pointer;font-weight:700}
 .panel{padding:22px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--card);margin:25px 0}
 .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px}
 #budget .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
-#budget label,#dispatch label{display:flex;flex-direction:column;justify-content:space-between}
+#budget label,#dispatch .controls label{display:flex;flex-direction:column;justify-content:space-between}
 #filters .controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 #filters label{min-width:0}
 label,.choices,.hint{font-size:14px;font-weight:620;color:var(--muted)}
@@ -354,8 +354,6 @@ h1{font-size:5cqw}
   #purchases :is(td,th){padding:10px 6px;font-size:13px;vertical-align:middle}
   #purchases :is(td,th):first-child{padding-left:9px}
   #purchases :is(td,th):last-child{padding-right:9px}
-  #purchases thead th:first-child{font-size:0}
-  #purchases thead th:first-child:before{content:"#";font-size:13px}
   main{padding:16px 16px 0}
   .cover{display:block;background:linear-gradient(115deg,#e6f0ec,#c6e4ee);position:relative;border-radius:14px}
   .cover:after{content:'';display:block;width:100%;aspect-ratio:1.95;background:linear-gradient(180deg,#d0e6eb,transparent 21%),url(assets/sound.png) 85% 55%/154% auto}

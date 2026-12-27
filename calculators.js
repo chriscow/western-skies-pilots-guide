@@ -138,58 +138,77 @@
     ]) + (warning ? `<p>${warning}</p>` : "") + `<p class="note">${nextStep}</p>` + comparison;
   }
 
-  function dispatch({ paine, port, remaining }) {
-    // Both current networks have one one-gate outstation. Between milestones the
-    // combined bonus is linear, so a best split exists at a milestone or endpoint.
-    const goal = network(1, 0, 0).goal;
-    const marks = tiers.map(t => goal * t.threshold / 100);
-    const cap = 2 * goal;
-    const bonus = earned => settlement(goal, earned).company;
-    const current = bonus(paine) + bonus(port);
-    const work = Math.min(remaining, Math.max(0, cap - paine) + Math.max(0, cap - port));
-    const splits = [work, 0, ...marks.flatMap(m => [m - paine, work - (m - port)])];
+  // Count only open outstations. Each has one gate. The route preview and
+  // dispatch calculator use the same starting point for each base.
+  const currentStations = { KPAE: 2, "0S9": 1 };
+
+  function dispatch({ paine, port, remaining }, fields) {
+    const know = fields.know?.checked === true;
+    const paineGoal = network(currentStations.KPAE, 0, 0).goal;
+    const portGoal = network(currentStations["0S9"] + Number(know), 0, 0).goal;
+    const bonus = (north, south) =>
+      settlement(paineGoal, north).company + settlement(portGoal, south).company;
+    const current = bonus(paine, port);
+    // Do not direct new flights to a base beyond its bonus cap.
+    const roomPaine = Math.max(0, 2 * paineGoal - paine);
+    const roomPort = Math.max(0, 2 * portGoal - port);
+    const work = Math.min(remaining, roomPaine + roomPort);
+    const low = Math.max(0, work - roomPort);
+    const high = Math.min(roomPaine, work);
+    // Between tiers, the bonus changes at a constant rate. Check each end
+    // of the range and each split that reaches a tier at either base.
+    const gaps = (goal, paid) => tiers.map(t => goal * t.threshold / 100 - paid);
+    const paineGaps = gaps(paineGoal, paine);
+    const portGaps = gaps(portGoal, port);
+    const splits = [high, low, ...paineGaps, ...portGaps.map(gap => work - gap)];
     let best = current, north = 0;
     for (const share of splits) {
-      if (share < 0 || share > work) continue;
-      const total = bonus(paine + share) + bonus(port + work - share);
+      if (share < low || share > high) continue;
+      const total = bonus(paine + share, port + work - share);
       if (total > best) {
         best = total;
         north = share;
       }
     }
-    const gap = paid => {
-      const next = marks.find(m => m > paid);
-      return next ? money(next - paid) : "At cap";
+    const gap = amounts => {
+      const next = amounts.find(amount => amount > 0);
+      return next ? money(next) : "At cap";
     };
     const score = metrics([
-      ["KPAE to next tier", gap(paine)], ["0S9 to next tier", gap(port)],
+      ["KPAE to next tier", gap(paineGaps)], ["0S9 to next tier", gap(portGaps)],
       ["Bonus so far", money(current)]
     ]);
-    if (paine >= cap && port >= cap) return score + '<p class="note">Both bonuses are at their maximum. Look for work that pays well or helps hold an airport.</p>';
+    if (!roomPaine && !roomPort) return score + '<p class="note">Both bonuses are at their maximum. Look for work that pays well or helps hold an airport.</p>';
     if (!remaining) return score + '<p class="note">With no more flights, this is the combined treasury bonus at midnight UTC.</p>';
-    if (best === current) return score + '<p class="note">Even together, these flights fall short of the first bonus at either base. Take the best paying jobs or see if another pilot can help close a gap.</p>';
+    if (best === current) return score + '<p class="note">These flights alone won’t increase either bonus. Take the best paying jobs or see if another pilot can help close a gap.</p>';
     const parts = [];
-    if (north) parts.push(`<strong>${money(north)} at Paine Field</strong> (KPAE ↔ KBLI)`);
-    if (work > north) parts.push(`<strong>${money(work - north)} at Port Townsend</strong> (0S9 ↔ KFHR)`);
+    if (north) parts.push(`<strong>${money(north)} at Paine Field</strong> (KPAE, KBLI or W10)`);
+    if (work > north) parts.push(`<strong>${money(work - north)} at Port Townsend</strong> (${know ? "0S9, KFHR or KNOW" : "0S9 ↔ KFHR"})`);
     const extra = remaining > work ? ` The remaining ${money(remaining - work)} is above both bonus caps.` : "";
     return score + `<p class="note">Aim for another ${parts.join(" and ")}. That would bring the combined treasury bonus to <strong>${money(best)}</strong>, a gain of ${money(best - current)}.${extra}</p>`;
   }
 
   function purchase({ available, credit, openStations }, fields) {
     const next = fields.purchase.value;
-    const plane = next === "puffin";
-    if (!plane && openStations >= sites.Regional.limit + sites.Airstrip.limit) {
+    const upgrade = next === "KBLI2" || next === "shire-KBLI2";
+    const plane = fleet.find(p => p.id === (next === "shire-KBLI2" ? "shire" : next));
+    const newStation = !plane && !upgrade;
+    if (newStation && openStations >= sites.Regional.limit + sites.Airstrip.limit) {
       return '<p class="note">All six outstation slots are full. Check Company → Bases before planning another gate.</p>';
     }
-    const price = plane ? fleet.find(p => p.id === next).price : network(1, 0, 0).gates;
-    const applied = plane ? 0 : Math.min(price, credit);
-    const cash = price - applied;
-    const stations = openStations + (plane ? 0 : 1);
+    // Bellingham already has its first gate. Credit only reduces the cost
+    // of the extra gate, even when the crew buys a plane at the same time.
+    const firstGate = network(1, 0, 0).gates;
+    const gateCost = upgrade ? network(0, 1, 0).gates - firstGate : newStation ? firstGate : 0;
+    const applied = Math.min(gateCost, credit);
+    const cash = (plane?.price ?? 0) + gateCost - applied;
+    const stations = openStations + Number(newStation);
     // Keep a week of stock for both bases plus all their completed outstations.
     const reserve = (2 + stations) * 40 * 7 * 30;
     const balance = available - cash - reserve;
-    const subject = plane ? "the Puffin" : "the gate at " + next;
-    const note = plane ? "Keep any gate credit for the next outstation." :
+    const subject = upgrade ? (plane ? "the Shire and second Bellingham gate" : "the second Bellingham gate") :
+      plane ? "the " + plane.name : "the gate at " + next;
+    const note = !gateCost ? "Keep any gate credit for the next outstation." :
       applied ? `This uses ${money(applied)} in gate credit and leaves ${money(credit - applied)} for later.` : "";
     const advice = balance < 0 ? `Save another ${money(-balance)} to cover ${subject} and a week of supplies.` :
       `You can cover ${subject} and a week of supplies with ${money(balance)} left over.`;
@@ -216,9 +235,9 @@
       route.classList.toggle("active", active);
       route.querySelector(".proposed").classList.toggle("included", active && Boolean(add));
     }
-    // Each base already has one paid, completed gate. Only quote the additional work.
-    const current = network(1, 0, 0);
-    const plan = add ? network(2, 0, 0) : current;
+    // Quote only the gate work that remains.
+    const current = network(currentStations[base], 0, 0);
+    const plan = add ? network(current.stations + 1, 0, 0) : current;
     totals.innerHTML = metrics([
       ["Daily goal", money(plan.goal)], ["Daily supplies", `${plan.daily} kg`],
       ["New gate cost", money(plan.gates - current.gates)], ["New materials", `${plan.tonnes - current.tonnes} t`]
