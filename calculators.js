@@ -140,12 +140,11 @@
 
   // Count only open outstations. Each has one gate. The route preview and
   // dispatch calculator use the same starting point for each base.
-  const currentStations = { KPAE: 2, "0S9": 1 };
+  const currentStations = { KPAE: 2, "0S9": 2 };
 
-  function dispatch({ paine, port, remaining }, fields) {
-    const know = fields.know?.checked === true;
+  function dispatch({ paine, port, remaining }) {
     const paineGoal = network(currentStations.KPAE, 0, 0).goal;
-    const portGoal = network(currentStations["0S9"] + Number(know), 0, 0).goal;
+    const portGoal = network(currentStations["0S9"], 0, 0).goal;
     const bonus = (north, south) =>
       settlement(paineGoal, north).company + settlement(portGoal, south).company;
     const current = bonus(paine, port);
@@ -183,7 +182,7 @@
     if (best === current) return score + '<p class="note">These flights alone won’t increase either bonus. Take the best paying jobs or see if another pilot can help close a gap.</p>';
     const parts = [];
     if (north) parts.push(`<strong>${money(north)} at Paine Field</strong> (KPAE, KBLI or W10)`);
-    if (work > north) parts.push(`<strong>${money(work - north)} at Port Townsend</strong> (${know ? "0S9, KFHR or KNOW" : "0S9 ↔ KFHR"})`);
+    if (work > north) parts.push(`<strong>${money(work - north)} at Port Townsend</strong> (0S9, KFHR or KNOW)`);
     const extra = remaining > work ? ` The remaining ${money(remaining - work)} is above both bonus caps.` : "";
     return score + `<p class="note">Aim for another ${parts.join(" and ")}. That would bring the combined treasury bonus to <strong>${money(best)}</strong>, a gain of ${money(best - current)}.${extra}</p>`;
   }
@@ -233,7 +232,7 @@
     for (const route of routes) {
       const active = route.dataset.base === base;
       route.classList.toggle("active", active);
-      route.querySelector(".proposed").classList.toggle("included", active && Boolean(add));
+      route.querySelector(".proposed")?.classList.toggle("included", active && Boolean(add));
     }
     // Quote only the gate work that remains.
     const current = network(currentStations[base], 0, 0);
