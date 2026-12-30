@@ -421,3 +421,7 @@ h1{font-size:5cqw}
   #airport-board :is(td,th){padding:9px 8px}
   #airport-board td:first-child small{width:94px}
 }
+
+/* Official aircraft artwork in the barn-find catalog. */
+.barn-aircraft td:first-child img{display:block;width:120px;max-width:100%;height:auto;margin:0 0 4px;image-rendering:pixelated}
+.barn-aircraft td:first-child{min-width:130px}
